@@ -20,13 +20,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "478492247cc9705f5dce31368b89a99dba5b71c6308ffeb215d1d328104cdf87",
-      "bytes": 4188
+      "sha256": "42e0ebd79c815c622e01ad100f0a93d65bd1f115e838af694443dc72139b3526",
+      "bytes": 4383
     },
     {
       "path": "reports/INTEROP-DOSSIER-20261212.md",
-      "sha256": "9bd456fe1b07851c47251500305063b5ca5c36f65bf8a7ed6b8224306afcb2fd",
-      "bytes": 5705
+      "sha256": "93d6853bd02bc124f59d0e797e470933ebfb030b386e786fabe9f1f9226356d8",
+      "bytes": 6666
     },
     {
       "path": "reports/ITU-DOSSIER-20261212.md",

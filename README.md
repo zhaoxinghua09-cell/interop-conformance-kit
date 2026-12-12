@@ -1,6 +1,9 @@
 # Interop conformance kit
 
-[![verify](https://github.com/zhaoxinghua09-cell/interop-conformance-kit/actions/workflows/verify.yml/badge.svg)](https://github.com/zhaoxinghua09-cell/interop-conformance-kit/actions/workflows/verify.yml)
+CI status: **[the verify workflow](https://github.com/zhaoxinghua09-cell/interop-conformance-kit/actions/workflows/verify.yml)**
+runs on every push. It is a link rather than a badge because the badge image could not be
+verified as reachable from the machine that built this kit (three attempts, connection reset
+and timeout), and an unverified image that may render broken is worse than a plain link.
 
 A set of offline checks that compare this project's implementations against **published third-party
 test vectors** (W3C/IETF) and against **published ITU documents** (coverage mapping, not conformance).
