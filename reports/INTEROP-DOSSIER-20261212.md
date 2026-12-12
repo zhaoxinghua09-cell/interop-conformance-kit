@@ -1,7 +1,7 @@
 # 对外一致性总档案（截至 2026-12-12 00:3x）
 
 > 这一页替代此前分散的数字。**每一条都可一条命令复跑**；每一个"没做"都写在明处。
-> 总入口：`python tools/compat_selfcheck.py` → **13 suite(s): 10 pass, 3 pass-with-skips, 0 skipped, 0 failed**
+> 总入口：`python tools/compat_selfcheck.py`。**数字以你手上这个包为准**：跑到两个取数器后是 **9 pass / 3 pass-with-skips / 1 skipped**（缺 `scitt-cose` 那一行）；作者工作区另有 `.tmp-py`，所以是 10 pass / 0 skipped——**两个数都对，但只有前者在这个包里可复现**。
 
 ## 一、两个方向
 
@@ -84,7 +84,7 @@
 真正站得住的、可对外提问的一条是别的：`scitt-cose` 的 `valid-ccf-vds2` 用了 `vds=2`，
 而 RFC 9942 §8.2.2.1 与 IANA 注册表（2026-11-13 版）都只有 `0` 与 `1`，且 §4.3 的 MUST
 要求验证方核对注册表——**守规矩的实现必须拒绝它，而向量期望通过**。详见
-`reports/scitt/vds2-registry-question-20261212.md`（草稿，待批）。
+一封**尚未提交**的 issue 草稿（内容不进本包：未批不对外）。这里只记结论，不给读者一个拿不到的路径。
 
 ## 五、复跑
 

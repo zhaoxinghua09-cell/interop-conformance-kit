@@ -45,8 +45,8 @@
     },
     {
       "path": "reports/INTEROP-DOSSIER-20261212.md",
-      "sha256": "3868585a566357bcdf113c6a50f501fc42d7e566e444745ea088d7e8b9ab4e90",
-      "bytes": 6666
+      "sha256": "218da4891309c70f326081d4e74dbf79f5b8f6aa1ad81d9677a3e59994acf5d3",
+      "bytes": 6947
     },
     {
       "path": "reports/ITU-DOSSIER-20261212.md",
@@ -55,8 +55,8 @@
     },
     {
       "path": "reports/cose-sign1-vectors-20261211.md",
-      "sha256": "26915d3d882bcac85f0a1a0c4f1e488d72c344f89d136662c43830c907ef722d",
-      "bytes": 5213
+      "sha256": "5ad5710c491a1ac5b1b0aa85bd2a03942e104bea061e1a509c76da206a17a27d",
+      "bytes": 5292
     },
     {
       "path": "reports/evidence/itu/fg-tida-tor.txt",

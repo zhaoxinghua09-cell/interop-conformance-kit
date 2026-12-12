@@ -1,6 +1,6 @@
 # COSE sign1 官方向量：9/9 + 1，以及一条他们自己的不一致（2026-12-11）
 
-> 数据源：[cose-wg/Examples](https://github.com/cose-wg/Examples) 的 `sign1-tests/`（3 pass + 7 fail）与 `eddsa-examples/`（4 条）。
+> 数据源：[cose-wg/Examples](https://github.com/cose-wg/Examples) 的 `sign1-tests/`（9 条：3 pass + 6 fail；无 fail-05）与 `eddsa-examples/`（4 条）。
 > 工具：`tools/cose_sign1_check.py`、`tools/cose_eddsa_check.py`。
 > 总入口：`python tools/compat_selfcheck.py` → **6 suite(s) run, 0 failed, 0 skipped**。
 
@@ -25,7 +25,7 @@
 - 验签必须显式传算法：`pub.verify(sig, msg, ECDSA(SHA256()))`。
 
 **兼容性从"2/10 可裁决"变成"9/9 上游向量全部可裁决，另加 1 条 sign-tests 内的 Sign1 也判对"。**
-（初版写的是 10/10 —— 那 10 条里有一份是同一文件的两份副本，见 §九审计修订。）
+（初版写的是 10/10 —— 那 10 条里有一份是同一文件的两份副本；本条修正在 §八 之后补记，原引用指向的「§九」并不存在。）
 
 ## 三、我自己在这轮踩的四个坑（全部由他们的向量暴露）
 
