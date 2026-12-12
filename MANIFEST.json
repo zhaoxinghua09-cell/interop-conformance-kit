@@ -40,13 +40,13 @@
     },
     {
       "path": "reports/INTEROP-DOSSIER-20261212.md",
-      "sha256": "93d6853bd02bc124f59d0e797e470933ebfb030b386e786fabe9f1f9226356d8",
+      "sha256": "3868585a566357bcdf113c6a50f501fc42d7e566e444745ea088d7e8b9ab4e90",
       "bytes": 6666
     },
     {
       "path": "reports/ITU-DOSSIER-20261212.md",
-      "sha256": "f2474f32bd7e6aadc00ac6d3e88ca1eed177df504122e4bda0bd54cfffd97168",
-      "bytes": 4707
+      "sha256": "d2ba34b5a2d4ca8b49fa41f7b04649428115468aa6d755cb303052b132edafce",
+      "bytes": 5256
     },
     {
       "path": "reports/cose-sign1-vectors-20261211.md",
