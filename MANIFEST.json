@@ -30,8 +30,8 @@
     },
     {
       "path": "STATUS.md",
-      "sha256": "728f7c569cbfde919d027967318fa3fee8ff500a1f43055c9ad45d4060af04c0",
-      "bytes": 1929
+      "sha256": "37d137b69ab20753251852ad1b14710f76d7d6ba467fcbee0c7b35f18f69c820",
+      "bytes": 1923
     },
     {
       "path": "examples/attenuation/child-broadened.json",

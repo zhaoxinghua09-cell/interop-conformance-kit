@@ -1,7 +1,7 @@
 # Status: what is verified, and what is not
 
-Snapshot at commit `656fdead6332`. Checksum root: `MANIFEST.sha256`
-(sha256 of that file: `25981b41ac2252871c3d09dc7da5b01a75d8c8d719b4bf811d5be7c7dfa1b403`).
+Checksum root: `MANIFEST.sha256`
+(sha256 of that file when this page was generated: `25981b41ac2252871c3d09dc7da5b01a75d8c8d719b4bf811d5be7c7dfa1b403`).
 
 A package that only advertises its passes is not checkable. The two lists below
 are the actual output of the author's pre-release gate on this snapshot, not a
