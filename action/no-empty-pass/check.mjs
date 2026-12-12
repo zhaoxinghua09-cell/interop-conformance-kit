@@ -50,7 +50,7 @@ function read(p) {
 
 // --- findings -------------------------------------------------------------
 
-function checkDir(dir, required, commit) {
+export function checkDir(dir, required, commit) {
   const findings = [];
 
   if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
@@ -97,7 +97,7 @@ function checkDir(dir, required, commit) {
 // --- negative controls ----------------------------------------------------
 // Three cases that MUST fail. If any of them passes, this checker is decoration.
 
-function selftest() {
+export function selftest(quiet = false) {
   const tmp = fs.mkdtempSync(path.join(process.env.TEMP || process.env.TMPDIR || '/tmp', 'menp-'));
   const cases = [];
 
@@ -132,18 +132,22 @@ function selftest() {
     const failed = findings.length > 0;
     const ok = wantFail ? failed : !failed;
     if (!ok) bad++;
-    console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${name} - ${failed ? 'findings: ' + findings.length : 'clean'}`);
+    if (!quiet || !ok) console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${name} - ${failed ? 'findings: ' + findings.length : 'clean'}`);
     if (!ok && findings.length) for (const f of findings) console.log('        ' + f);
   }
   fs.rmSync(tmp, { recursive: true, force: true });
-  console.log(`${cases.length} negative/positive control(s), ${bad} not as required`);
+  if (!quiet || bad) console.log(`${cases.length} negative/positive control(s), ${bad} not as required`);
   return bad === 0 ? 0 : 1;
 }
 
 // --- main -----------------------------------------------------------------
 
+const invokedDirectly = process.argv[1] && /check\.mjs$/.test(process.argv[1]);
+if (!invokedDirectly) {
+  // Imported as a library by index.js (the native action entry point). Nothing to do.
+} else {
 const args = parseArgs(process.argv.slice(2));
-if (args.selftest) process.exit(selftest());
+if (args.selftest) process.exit(selftest(args.quiet));
 
 const findings = checkDir(path.resolve(args.dir), args.require, args.commit);
 if (findings.length === 0) {
@@ -153,3 +157,4 @@ if (findings.length === 0) {
 console.log('MISSING-EVIDENCE: ' + findings.length + ' finding(s)');
 for (const f of findings) console.log('  - ' + f);
 process.exit(1);
+}

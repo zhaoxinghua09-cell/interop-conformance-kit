@@ -40,8 +40,8 @@
     },
     {
       "path": "action/no-empty-pass/README.md",
-      "sha256": "ec3f4b37d4cb8b3997866448643fc8fb5e7d3013ffaea880f03b65ce34f46dbb",
-      "bytes": 5163
+      "sha256": "18ccfcd55c75285806222f894eacefd402c3fde806eae8b72785ccbd5ffda889",
+      "bytes": 5871
     },
     {
       "path": "action/no-empty-pass/RULES-CHANGELOG.md",
@@ -50,13 +50,18 @@
     },
     {
       "path": "action/no-empty-pass/action.yml",
-      "sha256": "d260c1ab63db8b856d47fbe014e92b692df5202fcd1c92c622287976c45f5c42",
-      "bytes": 1266
+      "sha256": "8a2afa06a0a5d58b9bdf81cc4621886db4e96261d7c094b20c7a8635dbf3354d",
+      "bytes": 913
     },
     {
       "path": "action/no-empty-pass/check.mjs",
-      "sha256": "3c29f0cd0bdd889a9086360a00c84a031c8bcf04bcab32e397d421b5218cdcf5",
-      "bytes": 6367
+      "sha256": "e5b49fce4280b7ab66088d1fa0874ba723989b46b5e1894af42e00488cef3e26",
+      "bytes": 6644
+    },
+    {
+      "path": "action/no-empty-pass/index.js",
+      "sha256": "8045f4d243fe21843f2099d49e9c9105243c652a71dc905eed7fc97b0fdc8d28",
+      "bytes": 3382
     },
     {
       "path": "examples/attenuation/child-broadened.json",

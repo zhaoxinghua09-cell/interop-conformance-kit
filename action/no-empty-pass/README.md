@@ -1,5 +1,7 @@
 # no-empty-pass
 
+A native GitHub Action (`runs.using: node24`, no shell, no dependencies).
+
 A GitHub Action (and a standalone script) that enforces one rule:
 
 > **A check that could not run must never be reported as a pass.**
@@ -68,6 +70,20 @@ An action that only knows how to say "clean" is worse than no action.
 
 It also refuses to run when `require` is empty: a checker with nothing to check must
 not exit 0.
+
+## What makes it a native action
+
+| | |
+|---|---|
+| runtime | `runs.using: node24` - no bash step, no shell quoting, works on Windows runners too |
+| annotations | findings are emitted as `::error file=...,title=...::`, so they land on the file in the review UI |
+| outputs | `findings`, `checked` |
+| job summary | writes a table to `$GITHUB_STEP_SUMMARY`, visible on the run page |
+| branding | `shield` / `red` |
+| dependencies | none - node builtins plus the workflow-command protocol |
+
+The logic lives in `check.mjs`, which is still runnable on its own (`node check.mjs --selftest`);
+`index.js` adds only the GitHub plumbing.
 
 ## Usage
 

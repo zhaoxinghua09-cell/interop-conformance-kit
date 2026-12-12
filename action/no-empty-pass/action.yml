@@ -1,33 +1,30 @@
 name: no-empty-pass
-description: Fails when a required evidence file is missing, empty, an unfilled template, or cites a commit other than the one under assessment.
+description: Fails when required evidence is missing, empty, an unfilled template, or cites a different commit than the one under assessment.
 author: Xinghua Zhao (Steven Zhao)
+
+branding:
+  icon: shield
+  color: red
 
 inputs:
   dir:
-    description: Directory that holds the evidence files.
+    description: Directory holding the evidence files.
     required: false
     default: .
   require:
-    description: Comma-separated list of evidence files that must exist and be substantive.
+    description: Comma-separated evidence files that must exist and be substantive. Required - a checker with nothing to check is not allowed to pass.
     required: true
   commit:
-    description: The 40-character commit being assessed. Any other commit cited in evidence fails the check.
+    description: The 40-character commit being assessed. Any other commit cited in the evidence fails the check.
     required: false
     default: ""
 
+outputs:
+  findings:
+    description: Number of findings. Zero means every required file was present and substantive.
+  checked:
+    description: Number of required files that were checked.
+
 runs:
-  using: composite
-  steps:
-    - name: Run the check
-      shell: bash
-      env:
-        INPUT_DIR: ${{ inputs.dir }}
-        INPUT_REQUIRE: ${{ inputs.require }}
-        INPUT_COMMIT: ${{ inputs.commit }}
-      run: |
-        # The checker has no dependencies. The self-test runs first: if the negative controls
-        # stop failing, the check itself is broken and must not be trusted to judge anything.
-        node "${{ github.action_path }}/check.mjs" --selftest
-        args=(--dir "$INPUT_DIR" --require "$INPUT_REQUIRE")
-        if [ -n "$INPUT_COMMIT" ]; then args+=(--commit "$INPUT_COMMIT"); fi
-        node "${{ github.action_path }}/check.mjs" "${args[@]}"
+  using: node24
+  main: index.js
