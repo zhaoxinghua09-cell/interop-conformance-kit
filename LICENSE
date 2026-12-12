@@ -1,0 +1,34 @@
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   Copyright 2026 Xinghua Zhao (Steven Zhao)
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+   ----------------------------------------------------------------------
+
+   SCOPE NOTE (not part of the licence text)
+
+   This licence covers the files in this repository that were written for it:
+   the tools under `tools/`, the documents under `reports/`, and the README.
+
+   It does NOT cover third-party material, notably:
+
+   - `reports/evidence/itu/` - text extracted from ITU documents. Those remain
+     subject to ITU's own terms. Re-obtain them from ITU if you redistribute.
+   - any test vectors fetched at run time from their publishers.
+
+   The full Apache-2.0 text is available at the URL above; this file carries the
+   copyright line, the grant, and the scope, and points at the canonical text
+   rather than reproducing it, so that the text cannot drift from the original.

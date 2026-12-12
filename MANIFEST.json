@@ -19,9 +19,14 @@
       "bytes": 457
     },
     {
+      "path": "LICENSE",
+      "sha256": "e382113e07c2416c996add6da8a962554124a116f83bc76684202cf2f26d343a",
+      "bytes": 1547
+    },
+    {
       "path": "README.md",
-      "sha256": "84c433e532c5b2e97dc8cc2c8ce38c5d9c299362127dbdd1c1d089a26c2cce88",
-      "bytes": 4855
+      "sha256": "769f7c8729a35357d6d1527e6695c53bd88cb1bfc753a9a2d0244f56456b853d",
+      "bytes": 4996
     },
     {
       "path": "examples/attenuation/child-broadened.json",

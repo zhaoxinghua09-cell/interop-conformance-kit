@@ -1,5 +1,8 @@
 # Interop conformance kit
 
+Apache-2.0. Xinghua Zhao (Steven Zhao), working in a personal capacity; nothing here
+represents, or has been endorsed by, any organisation.
+
 CI runs on every push: open the **Actions** tab of this repository and pick `verify`.
 
 There is no badge image and no link here. A self-link in a README adds nothing a reader needs,
