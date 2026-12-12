@@ -56,10 +56,11 @@ jobs:
 
       - name: The published tree must not have been modified by the run
         run: |
-          # Checks that write into the tree are the failure this project keeps fixing elsewhere;
-          # refuse any drift here rather than discover it later.
-          if [ -n "$(git status --porcelain)" ]; then
-            git status --porcelain
-            echo "::error::a check modified the tree it was checking"
+          # Only TRACKED files count. The fetchers deliberately write .tmp-* directories; those are
+          # untracked by design, and a naive `git status --porcelain` reports them and fails the job
+          # for the wrong reason (this exact mistake failed the first run of this workflow).
+          if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+            git status --porcelain --untracked-files=no
+            echo "::error::a check modified a tracked file it was checking"
             exit 1
           fi
