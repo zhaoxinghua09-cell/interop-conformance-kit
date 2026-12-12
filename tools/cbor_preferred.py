@@ -77,6 +77,9 @@ def _float_shortest(major7_ai, payload, errs):
         return
     if major7_ai == 26:
         v = struct.unpack(">f", payload)[0]
+        if v != v:  # NaN at 32 bits is not the shortest form either
+            errs.append("NaN must use the 16-bit form f97e00")
+            return
         try:
             if struct.unpack(">e", struct.pack(">e", v))[0] == v:
                 errs.append("float uses 32-bit form but the value fits in 16 bits")

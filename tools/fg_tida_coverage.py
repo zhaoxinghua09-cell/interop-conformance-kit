@@ -34,8 +34,15 @@ ROWS = [
     ("A.1.1", "Design of an identity stack for agentic AI",
      "partial", ["tools/merkle_receipt.py", "--selftest"],
      "we cover attestation (receipts) and authorization (passport); no discovery layer"),
+    # Evidence is an executed comparison, not --help: an earlier version of this row scored PASS
+    # from "authority_compare.py --help" exiting 0, which proves the tool exists, not that the
+    # requirement is met. An independent review caught that; this row now runs the comparator over
+    # a narrowing pair (ATTENUATED, exit 0) and the report cites the broadened pair as the control.
     ("A.1.2", "Analysis of the properties of a delegation artefact",
-     "run", ["tools/authority_compare.py", "--help"],
+     "run", ["tools/authority_compare.py",
+             "--registry", ".tmp-keel/files/comparator_registry__v0.json",
+             "--parent", "examples/attenuation/parent.json",
+             "--child", "examples/attenuation/child.json"],
      "we execute published attenuation rules (subset/exact/window) rather than describe them"),
     ("A.1.3", "Requirements for identity/authz/delegation in payment use cases", "gap", None,
      "no payment-domain analysis produced by this line"),
@@ -132,6 +139,14 @@ def main():
         if rule == "gap":
             verdict, ev = "GAP", note
         else:
+            # A missing input is not a failure: in the published kit the keel registry has not been
+            # fetched, and this row used to print FAIL, making a correct package look broken.
+            needs = [c for c in (cmd or []) if isinstance(c, str) and c.startswith(".tmp-keel")]
+            if needs and not all(os.path.exists(os.path.join(ROOT, n)) for n in needs):
+                counts["GAP"] += 1
+                print("  %-4s GAP       %-66.66s %s" % (rid, title,
+                      ("input not fetched: %s" % needs[0])[:44]))
+                continue
             rc, tail = run(cmd) if cmd else (1, "no command")
             verdict = ("PASS" if rule == "run" else "PARTIAL") if rc == 0 else "FAIL"
             ev = note if verdict != "FAIL" else "%s -> %s" % (

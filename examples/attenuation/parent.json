@@ -1,0 +1,24 @@
+{
+  "actions": [
+    "read",
+    "write"
+  ],
+  "tools": [
+    "search",
+    "fetch"
+  ],
+  "providers": [
+    "openai"
+  ],
+  "models": [
+    "m1"
+  ],
+  "data_classes": [
+    "public",
+    "internal"
+  ],
+  "regions": [
+    "eu"
+  ],
+  "expires_at": "2026-12-31T00:00:00Z"
+}

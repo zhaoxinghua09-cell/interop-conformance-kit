@@ -102,9 +102,13 @@ def main():
             rc, tail = run(cmd) if cmd else (1, "no command")
             verdict = "PARTIAL" if rc == 0 else "FAIL"
             ev = ("%s (capability present: %s)" % (note, tail or "exit %d" % rc))
-            partial += 1
+            # Count each row exactly once. Before this, a failing partial row was added to BOTH
+            # partial and failed, and the PASS count was then derived by subtraction - so one row
+            # was subtracted twice and the summary disagreed with the printed rows.
             if rc != 0:
                 failed += 1
+            else:
+                partial += 1
         elif rule == "run":
             rc, tail = run(cmd) if cmd else (1, "no command")
             verdict = "PASS" if rc == 0 else "FAIL"

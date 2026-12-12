@@ -20,8 +20,23 @@
     },
     {
       "path": "README.md",
-      "sha256": "9668795eb8455c5cccba8d2191656eda5cd1167c6ec749b87508346d32ab490e",
-      "bytes": 4398
+      "sha256": "84c433e532c5b2e97dc8cc2c8ce38c5d9c299362127dbdd1c1d089a26c2cce88",
+      "bytes": 4855
+    },
+    {
+      "path": "examples/attenuation/child-broadened.json",
+      "sha256": "dd51e2f2b0ab5e0f6b1c7e7d9c46094264e024925e7421ea5c5fc739aed9230b",
+      "bytes": 247
+    },
+    {
+      "path": "examples/attenuation/child.json",
+      "sha256": "94caf5ed54ff7d7e4d5ac2f6d3395321e57ea4280b5857802e6572065d815ac6",
+      "bytes": 234
+    },
+    {
+      "path": "examples/attenuation/parent.json",
+      "sha256": "3e4eecee64a306a3aecb94b3eca7fa5f4f16cb1d67caf057c2e39f4c05448fc8",
+      "bytes": 276
     },
     {
       "path": "reports/INTEROP-DOSSIER-20261212.md",
@@ -30,8 +45,13 @@
     },
     {
       "path": "reports/ITU-DOSSIER-20261212.md",
-      "sha256": "f155a2df999d2f8819e9ffe647d47ef42b1c0ea7b8043728ad418b496fb9935a",
-      "bytes": 4484
+      "sha256": "f2474f32bd7e6aadc00ac6d3e88ca1eed177df504122e4bda0bd54cfffd97168",
+      "bytes": 4707
+    },
+    {
+      "path": "reports/cose-sign1-vectors-20261211.md",
+      "sha256": "26915d3d882bcac85f0a1a0c4f1e488d72c344f89d136662c43830c907ef722d",
+      "bytes": 5213
     },
     {
       "path": "reports/evidence/itu/fg-tida-tor.txt",
@@ -75,8 +95,8 @@
     },
     {
       "path": "tools/cbor_preferred.py",
-      "sha256": "d3829e8617e92365a560cbaff498b32f2d1cbe3bb2346ae1bf4d38781db53099",
-      "bytes": 11756
+      "sha256": "7f3e2004bd155c7dbef11c40967db1817631cbb4608f7d55bea77134cf4b4a3d",
+      "bytes": 11907
     },
     {
       "path": "tools/cddl_check.py",
@@ -89,14 +109,19 @@
       "bytes": 5800
     },
     {
+      "path": "tools/check-subprocess-encoding.py",
+      "sha256": "90a3f799b3c7396f37a16b081aa1100efe9b700ef1bc0d181acc51085cc6806c",
+      "bytes": 4143
+    },
+    {
       "path": "tools/checkpoint.py",
       "sha256": "47cc73d737d2fc3b502fb9294253e57642e8c43a820b65fe30a012184e0ea578",
       "bytes": 6017
     },
     {
       "path": "tools/compat_selfcheck.py",
-      "sha256": "96dafbe86a9d93b593043257eca64b86b71d5c212cd9d6428784da2e0f13deae",
-      "bytes": 7530
+      "sha256": "17d2176976386fbb6298cec22793fd18b3a1b8eddbe767160b3729d5427fecef",
+      "bytes": 8938
     },
     {
       "path": "tools/conformance_selfcheck.py",
@@ -114,19 +139,24 @@
       "bytes": 10379
     },
     {
+      "path": "tools/ecosystem-metrics.py",
+      "sha256": "e48b2dfc0c81b6c52cbe73fbab62181db477626bc238a4f5af362d82b81b68fc",
+      "bytes": 5901
+    },
+    {
       "path": "tools/fetch_interop_vectors.py",
-      "sha256": "34217cdd6fdd0dfa0966ef40cf35d2ee6188970e887829389a148280b434f24c",
-      "bytes": 7432
+      "sha256": "3c1d13871f61a58d4b3c23d59fa0d200a1cb5c2377d7282f41fffcdd8499610b",
+      "bytes": 7710
     },
     {
       "path": "tools/fetch_local_vectors.py",
-      "sha256": "7462695e6bba31c7f46fc73c8977ea1017aecd8876b3cd3e0653ba999df42564",
-      "bytes": 7760
+      "sha256": "a2017a10284a07820d8abfce97094593ad8b1eb71f7ae4319139c7cbaeeea68b",
+      "bytes": 8703
     },
     {
       "path": "tools/fg_tida_coverage.py",
-      "sha256": "2c52ae435d605c58afe7af9acfafd6c001ec7dc012e4193e9f467bda83332278",
-      "bytes": 9584
+      "sha256": "2a36f3295e777d69e4b5b345a4b09e6b6531a9407643e48ef290635ba7717843",
+      "bytes": 10733
     },
     {
       "path": "tools/interop_bidirectional.py",
@@ -150,8 +180,8 @@
     },
     {
       "path": "tools/itu_q16_coverage.py",
-      "sha256": "5f3da8aade5b4ef4e9a370437a80cb7de2b64bba50c2d51ef0b6235f96af1db1",
-      "bytes": 6397
+      "sha256": "5ac06fa405e8e471660922e4cfcc63a9d0aa8d392731ce7a63a6d2ec3bc01242",
+      "bytes": 6697
     },
     {
       "path": "tools/itu_workshop_coverage.py",
@@ -160,8 +190,8 @@
     },
     {
       "path": "tools/jcs.py",
-      "sha256": "e7350f0fc1ee3b6430bb176d30481e42010560b30a8f1cea34e68117e7ed45a0",
-      "bytes": 4354
+      "sha256": "d213603b9c91cd38d8b6a87f43604801505df6c93603ad509783a4e2f9f0e413",
+      "bytes": 4817
     },
     {
       "path": "tools/jcs_conformance.py",

@@ -15,7 +15,10 @@ test vectors** (W3C/IETF) and against **published ITU documents** (coverage mapp
 - One entry point: `python tools/compat_selfcheck.py`. It runs every suite and prints one summary
   line. A suite whose data is absent reports `SKIPPED` with the reason; **it is never counted as a
   pass**.
-- The vectors are downloaded from their publishers by `python tools/fetch_interop_vectors.py`,
+- **What is shipped:** our own signed envelope (`.tmp-r1/scitt/permit-scitt.cbor`) and the text
+  extracted from three ITU documents (`reports/evidence/itu/`). Nothing else. An earlier version of
+  this README said "no data is vendored here", which was false; an independent review caught it.
+- The test vectors themselves are downloaded from their publishers by `python tools/fetch_interop_vectors.py`,
   which verifies each file against the publisher's `SHA256SUMS` and refuses on a mismatch. No data
   is vendored here: the vectors belong to the projects that publish them.
 - Each result is reproduced on your machine by your own run. That is the whole claim.
@@ -41,7 +44,9 @@ python tools/compat_selfcheck.py
 ```
 
 The reverse-direction suite (`interop_bidirectional.py`, "their verifier on ours") additionally
-needs `pip install scitt-cose`; without it that row reports SKIPPED, which is the correct outcome.
+needs `pip install --target .tmp-py scitt-cose` - the `--target .tmp-py` matters: `compat_selfcheck`
+only looks for `<root>/.tmp-py`, so a plain `pip install` leaves that row SKIPPED and it looks like
+the same "correct" skip for the wrong reason.
 
 Expected output, measured on 2026-12-12 in a clean temp copy of this kit:
 

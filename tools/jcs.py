@@ -50,6 +50,13 @@ def _es_number(x):
     if isinstance(x, bool):
         raise TypeError("bool is not a number")
     if isinstance(x, int):
+        # RFC 8785's input domain is the IEEE-754 double. An integer beyond +/-2**53 cannot make
+        # that round trip, and printing it exactly would produce a digest that no conforming
+        # implementation can reproduce - silently. Refuse instead.
+        if abs(x) > 2 ** 53:
+            raise ValueError(
+                "integer %d is outside the IEEE-754 exact range (|x| > 2**53); RFC 8785 cannot "
+                "canonicalise it faithfully" % x)
         return str(x)
     if not isinstance(x, float):
         raise TypeError("unsupported number type %r" % type(x))

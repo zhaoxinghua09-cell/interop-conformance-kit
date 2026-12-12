@@ -142,7 +142,11 @@ def fetch_suite(name, dest, repo, prefix, sums, root):
         try:
             data = blob(repo, repo_path)
         except Exception as exc:
+            # A file we could not fetch is a hole in the vector set. It used to be printed and
+            # skipped while the run still exited 0, so an incomplete download was indistinguishable
+            # from a clean one.
             print("  MISS %s (%s)" % (repo_path, str(exc)[:40]))
+            rejected += 1
             continue
         got = hashlib.sha256(data).hexdigest()
         want = sums.get(rel)
@@ -186,7 +190,7 @@ def main():
         w, r = fetch_suite(name, dest, repo, prefix, sums, a.root)
         total += w
         rejected += r
-    print("%d file(s) fetched, %d rejected on checksum" % (total, rejected))
+    print("%d file(s) fetched, %d rejected (checksum mismatch or fetch failure)" % (total, rejected))
     return 1 if rejected else 0
 
 

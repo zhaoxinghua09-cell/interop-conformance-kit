@@ -69,15 +69,33 @@ def main():
 
         skipped = sum(_skips(l) for l in lines)
         checked = sum(1 for l in lines if l.startswith("ok ") or l.startswith("  ok "))
+        # A run that produced neither an ok line nor a skip line proved nothing. Before this
+        # guard it fell through to PASS, so an empty data directory reported
+        # "vectors=0 agree=0 disagree=0 PASS" - an independent review found exactly that, and it
+        # contradicted this file's own promise that absent data is never counted as a pass.
+        # "Nothing was checked" must be judged from the tool's own numbers, not from an "ok "
+        # prefix: most tools summarise as "6 passed" or "vectors=90 agree=90" and never print an
+        # ok-prefixed line. Take every integer on the tail line; if the largest is 0, or there is
+        # no number at all, the run proved nothing.
+        tail_numbers = [int(x) for x in re.findall(r"\d+", tail)]
+        # Only a tail that DOES carry numbers and where they are all zero counts as "nothing was
+        # checked". A suite whose summary is prose (e.g. "present created_at") carries no count and
+        # must not be flipped - that would turn an honest pass into a skip.
+        produced_nothing = (checked == 0 and skipped == 0
+                            and bool(tail_numbers) and max(tail_numbers) == 0)
         if rc != 0:
             state = "FAIL"
+        elif produced_nothing:
+            state = "SKIPPED"
+            note_zero = "no ok line and no skip line: nothing was checked"
         elif checked == 0 and skipped > 0:
             state = "SKIPPED"
         elif skipped > 0:
             state = "PASS*"
         else:
             state = "PASS"
-        note = tail or (lines[0][:70] if lines else "")
+        note = ("no ok line and no skip line: nothing was checked" if produced_nothing
+                else (tail or (lines[0][:70] if lines else "")))
         if state == "PASS*":
             note = "%s  [%d ok, %d skip line(s)]" % (note, checked, skipped)
         rows.append((name, state, note))

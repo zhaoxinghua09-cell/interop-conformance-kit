@@ -12,7 +12,9 @@
 | FG-TIDA Terms of Reference | `SG17-TD295/PLEN` | 范围 + 交付件 | Annex A 21 条 + §4 6 条 | **1 / 5 / 15** 与 **0 / 4 / 2** |
 | SG17 Workshop 报告 | `SG17-TD261/PLEN` | 会议 Key findings | 36 条（9 段） | **2 PASS / 14 PARTIAL / 20 GAP** |
 
-**合计 68 个单元：6 PASS / 22 PARTIAL / 40 GAP，0 FAIL。**
+**合计 74 个单元：6 PASS / 26 PARTIAL / 42 GAP，0 FAIL。**
+
+（2026-12-12 更正：原写 68 单元 / 22 / 40 —— 68 是 11+21+36，漏了 FG-TIDA §4 的 6 条；分项相加应为 74，PARTIAL 与 GAP 也同样漏算。由独立评审指出，此处按分项逐项重算。）
 
 ```
 python tools/itu_q16_coverage.py        # 11 study item(s)

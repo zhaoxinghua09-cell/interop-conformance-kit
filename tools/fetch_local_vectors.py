@@ -164,7 +164,10 @@ def main():
         # manifest recorded, because a directory that exists but has no commit is exactly the
         # situation that made the old VC snapshot irreplaceable.
         bad = 0
+        total_bad = [0]
         for name, spec in SPECS.items():
+            if a.only and name not in a.only:
+                continue
             dest = os.path.join(root, spec["dest"])
             if not os.path.isdir(dest):
                 print("  %-6s MISSING  %s" % (name, spec["dest"]))
@@ -173,15 +176,30 @@ def main():
             mp = os.path.join(dest, "manifest.json")
             commit = "NO MANIFEST"
             n = 0
+            bad = 0
             if os.path.exists(mp):
                 try:
                     m = json.load(io.open(mp, encoding="utf-8"))
                     commit = (m.get("commit") or "NO COMMIT")[:12]
                     n = len(m.get("files") or [])
+                    # --check used to count files and print the commit but never re-hash, so a file
+                    # edited after the fetch looked fine forever. Hash every recorded path.
+                    for rec_f in (m.get("files") or []):
+                        rel = rec_f.get("path")
+                        want = rec_f.get("sha256")
+                        fp = os.path.join(dest, rel.replace("/", os.sep))
+                        if not os.path.exists(fp) or not want:
+                            bad += 1
+                            continue
+                        if hashlib.sha256(open(fp, "rb").read()).hexdigest() != want:
+                            bad += 1
                 except Exception:
                     commit = "UNREADABLE"
-            print("  %-6s %3d file(s)  %s" % (name, n, commit))
-        return 1 if bad else 0
+            print("  %-6s %3d file(s)  %s%s" % (name, n, commit,
+                  "" if bad == 0 else "   %d MISMATCH/MISSING" % bad))
+            if bad:
+                total_bad[0] += bad
+        return 1 if (bad or total_bad[0]) else 0
 
     total = failed = 0
     for name, spec in SPECS.items():
