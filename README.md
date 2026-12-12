@@ -89,3 +89,16 @@ many and why. Read the note. A suite reporting SKIPPED is the honest outcome, no
 A file cannot contain its own hash, so exactly one file in this kit (`MANIFEST.sha256`) is
 uncovered by construction. That file is the root: it is what a signature or a release note
 would name. Everything else is covered by it.
+
+## References (all verified reachable on 2026-12-12)
+
+Each URL below returned HTTP 200 from the machine that built this kit. Links are given as
+plain URLs rather than prose so that a reader can check them without trusting this file.
+
+- RFC 9942, COSE Receipts - https://www.rfc-editor.org/rfc/rfc9942.txt
+- RFC 9943, Transparent Digital Supply Chains - https://www.rfc-editor.org/rfc/rfc9943.txt
+- RFC 9052, COSE structures and process - https://www.rfc-editor.org/rfc/rfc9052.txt
+- RFC 9162, Certificate Transparency 2.0 - https://www.rfc-editor.org/rfc/rfc9162.txt
+- IANA COSE registries (header parameters, algorithms, VDS) - https://www.iana.org/assignments/cose/cose.xhtml
+- W3C Verifiable Credentials Data Model 2.0 - https://www.w3.org/TR/vc-data-model-2.0/
+

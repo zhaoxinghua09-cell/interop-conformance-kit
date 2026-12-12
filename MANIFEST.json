@@ -25,8 +25,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "df9395aea3584444ff9690af1c55f632d989842173bd0560db47679e9b30cfb9",
-      "bytes": 5086
+      "sha256": "7fc506d8a6407553b8034aadda6a2707f759fdb7eda0bc331210f0c312cefad7",
+      "bytes": 5853
     },
     {
       "path": "examples/attenuation/child-broadened.json",
