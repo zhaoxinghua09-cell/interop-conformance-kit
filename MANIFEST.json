@@ -15,8 +15,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "912cb7e6777cd76848f37be5ee6012681b4bfe7fb4a352c72d3510326ac339d4",
-      "bytes": 3880
+      "sha256": "4ad3d11e0caa71439a37bfe2d2e608e6b986315caab51dd623f96a2ec1e619e9",
+      "bytes": 3981
     },
     {
       "path": "reports/INTEROP-DOSSIER-20261212.md",
@@ -115,8 +115,8 @@
     },
     {
       "path": "tools/fetch_local_vectors.py",
-      "sha256": "ab19e07e2137d0e5f414327e256f27e1b133f28743731fb5d42cec462e8a63e9",
-      "bytes": 6555
+      "sha256": "7462695e6bba31c7f46fc73c8977ea1017aecd8876b3cd3e0653ba999df42564",
+      "bytes": 7760
     },
     {
       "path": "tools/fg_tida_coverage.py",

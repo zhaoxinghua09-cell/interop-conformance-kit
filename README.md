@@ -28,7 +28,8 @@ test vectors** (W3C/IETF) and against **published ITU documents** (coverage mapp
 
 ```bash
 pip install cbor2 cryptography          # the only third-party imports
-python tools/fetch_interop_vectors.py   # needs an authenticated `gh`; verifies publisher checksums
+python tools/fetch_interop_vectors.py   # 163 files, SCITT/COSE: verifies the publisher's SHA256SUMS
+python tools/fetch_local_vectors.py     # 241 files, four other repositories, each pinned by commit
 python tools/compat_selfcheck.py
 ```
 

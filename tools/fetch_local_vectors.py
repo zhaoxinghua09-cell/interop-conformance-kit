@@ -154,8 +154,34 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=ROOT, help="where to place the .tmp-* directories")
     ap.add_argument("--only", nargs="*", default=None, help="subset of: jcs vc cose keel")
+    ap.add_argument("--check", action="store_true",
+                    help="offline: report what is on disk and which commit each manifest records")
     a = ap.parse_args()
     root = a.root if os.path.isabs(a.root) else os.path.join(ROOT, a.root)
+
+    if a.check:
+        # Offline counterpart of fetch_interop_vectors.py --check. Prints the pinned commit each
+        # manifest recorded, because a directory that exists but has no commit is exactly the
+        # situation that made the old VC snapshot irreplaceable.
+        bad = 0
+        for name, spec in SPECS.items():
+            dest = os.path.join(root, spec["dest"])
+            if not os.path.isdir(dest):
+                print("  %-6s MISSING  %s" % (name, spec["dest"]))
+                bad += 1
+                continue
+            mp = os.path.join(dest, "manifest.json")
+            commit = "NO MANIFEST"
+            n = 0
+            if os.path.exists(mp):
+                try:
+                    m = json.load(io.open(mp, encoding="utf-8"))
+                    commit = (m.get("commit") or "NO COMMIT")[:12]
+                    n = len(m.get("files") or [])
+                except Exception:
+                    commit = "UNREADABLE"
+            print("  %-6s %3d file(s)  %s" % (name, n, commit))
+        return 1 if bad else 0
 
     total = failed = 0
     for name, spec in SPECS.items():
