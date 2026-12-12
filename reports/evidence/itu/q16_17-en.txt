@@ -1,0 +1,201 @@
+Question 16/17 – Artificial Intelligence (AI) security 
+(New Question)* 
+1 Motivation 
+Artificial intelligence (AI) and machine learning (ML) are rapidly transforming telecommunication 
+and information and communication technology (ICT) systems, bringing unprecedented efficiency 
+and capability. However, this integration creates complex and evolving security challenges, 
+impacting system integrity, data confidentiality, operational continuity, and public trust. Misuse, 
+unintended behaviour, and systemic vulnerabilities demand urgent attention. 
+Innovative AI/ML paradigms such as agentic AI, physical AI, multi-agent systems, embedded AI 
+and embodied AI systems (robots and drones) are reshaping ICT operations and autonomous 
+decision-making. These advances create unique threat surfaces requiring dedicated, AI-native 
+security strategies. 
+In particular, embodied AI introduces physical-world risks through autonomous interaction, while 
+embedded AI presents challenges in resource-constrained environments where security must remain 
+lightweight, resilient and context-aware. 
+While safeguards are essential in the use of AI and ML, they are best addressed as a derived 
+attribute, and achieved through integrated approaches to security, dependability, and risk 
+management across the AI/ML lifecycle. This framing supports SG17's mandate and ensures that 
+risks from AI system failures, misuse, or adversarial exploitation are systematically mitigated. 
+AI agents can sense and respond to their environment, taking actions that drive toward defined 
+goals. Agentic AI systems can operate autonomously with goal-directed behaviour, perceiving their 
+surroundings, reasoning about conditions, planning strategies, and proactively executing actions to 
+achieve objectives. They can minimize human intervention and coordinate seamlessly across 
+multiple tools, agents, and data sources. 
+Agent-to-agent communication protocols can enable two or more AI agents to exchange 
+information, coordinate actions, and negotiate decisions to accomplish individual or shared goals in 
+distributed or multi-agent environments. Open model communication protocols can standardize 
+how AI models and agents interact with external tools, services, and data sources, ensuring 
+interoperability across ICT ecosystems. 
+To further these goals, this Question studies how AI can bolster security measures, how secure AI 
+systems and AI-based applications can be achieved in support of telecommunications/ICTs, and 
+how to counteract the growing threat landscape fuelled by AI advances. It also guides the 
+development of a dynamic AI/ML security roadmap, produce practical toolkits for implementation 
+and evaluation, and promote harmonization across ITU-T study groups in relation to 
+telecommunications/ICTs, as well as alignment with external standards organizations. It also 
+supports the specification of security controls and best practices to strengthen trustworthiness and 
+foster innovation. 
+To support the secure deployment of agentic AI systems, this Question explores an OSI-like 
+architectural model for AI, featuring a dedicated agentic AI security and trust control plane. This 
+plane enables dynamic, context-aware authorization and governance of AI actions, helping ensure 
+safe, transparent operation aligned with human-defined objectives and policy constraints. 
+ 
+* New Question 16/17 "Artificial Intelligence (AI) security" was prepared by ITU-T SG17 (Geneva, 3-11 December 
+2025), adopted by TSAG (Geneva, 26-30 January 2026), and considered approved after consultation with Member 
+States (TSB Circular 101). 
+This Question also considers the four complementary dimensions of AI security: 
+– Security of AI: Protecting AI systems from threats such as model poisoning, adversarial 
+attacks, and unauthorized access. 
+– Security through AI: Leveraging AI technologies to enhance cybersecurity capabilities, 
+including threat detection, response, and risk assessment. 
+– Security against AI misuse and abuse: Addressing risks posed by adversarial or criminal 
+exploitation of AI technologies or AI-enabled cyber-attacks. 
+– Security in AI-enabled applications: focusing on the emerging security risks and 
+vulnerabilities that arise when AI technologies are integrated into specific sectors (such as 
+healthcare, finance, transportation, and manufacturing) where domain-specific threats may 
+be introduced or amplified. 
+A lifecycle-based and holistic approach is emphasized, covering stages such as model design, 
+training, evaluation, deployment, operation, and retirement. At each phase, tailored security controls 
+and mitigations should be applied. Roles and responsibilities of stakeholders (including AI 
+developers, operators, service providers, and end users) should be clearly defined, particularly 
+regarding the protection of personally identifiable information (PII) in AI environments. 
+2 Question 
+Each of the following study items in the telecommunication and ICT domains is mapped directly to 
+a corresponding task: 
+1. What are the foundational security risks and mitigation strategies for AI-native and AI/ML-
+integrated ICT systems (including novel paradigms like agentic, multi-agentic, 
+embedded/embodied, and robotic AI and excluding those specifically related to big data, 
+cloud, identity management, communication networks, and distributed ledger technologies) 
+and how should supply chain risks (datasets, models, hardware/software) be addressed? 
+2. What controls and mitigation strategies are needed to protect the attack surfaces of AI 
+models, systems, applications, and services across their lifecycle, including model 
+marketplaces and application programming interfaces (APIs)? 
+3. How can security of AI/ML systems be embedded and maintained across the full lifecycle 
+(from model design and training to deployment, operation, and decommissioning) in an 
+ICT environment, including embedded and embodied deployments? 
+4. How can secure development practices (such as continual learning, lifecycle-aware 
+training, and human-in-the-loop) be integrated into the design of AI/ML systems, including 
+governance of DevOps/MLOps pipelines? 
+5. Which frameworks, tools, and practices are required to test, audit, and monitor AI/ML 
+systems in operational ICT environments, together with the indicators, metrics, and toolkits 
+needed to assess and certify their security, dependability, and safeguards; and how can AI-
+driven red-teaming and adversarial simulation be incorporated? 
+6. How should threats and vulnerabilities to PII be identified and addressed through lifecycle-
+aware controls and stakeholder accountability in AI environments including AI 
+applications, while applying security technologies and architectures to protect data in 
+generative AI, synthetic pipelines, and continuous learning systems? 
+7. How can comprehensive security frameworks be developed to address threats and 
+vulnerabilities related to both AI system integrity and PII protection, including dual-use 
+risks and malicious repurposing of AI technologies? 
+8. What architectural models and control mechanisms (such as an agentic AI security and trust 
+control plane) are needed for safe, policy-compliant operation across ICT environments, 
+and how AI models or agents interact with external tools, services, and data sources? 
+9. How can AI/ML technologies be securely applied in ICT-enabled sectors (e.g., healthcare, 
+transportation, disaster response), with appropriate safeguards? 
+10. How should key security aspects (such as general requirements, lifecycle management, 
+trustworthiness, and user confidence) be defined alongside principles and mechanisms that 
+build stakeholder confidence and support secure, trustworthy deployment of AI/ML 
+systems in ICT environments? 
+11. How should PII and sensitive data be protected by minimizing its collection, exposure, or 
+identifiability, while still enabling useful data processing, analysis, or sharing? 
+12. What terminology, conceptual frameworks, and reference architectures are needed for 
+harmonized AI/ML security standards within SG17 and with other standards development 
+organizations? 
+13. How should SG17 coordinate and maintain a dynamic roadmap for AI/ML security 
+standardization and cross-organizational alignment? 
+3 Tasks 
+To address the questions above, this Question undertakes the following tasks within the 
+telecommunication and ICT domains: 
+– Develop threat models and risk taxonomies for AI-native and AI/ML-integrated ICT 
+systems, with emphasis on agentic and multi-agentic, embedded, and embodied behaviours 
+(excluding those specifically related to big data, cloud, identity management, 
+communication networks, and distributed ledger technologies, and including supply chain 
+security for datasets, models, and hardware/software). 
+This task addresses question 1 in clause 2 above. 
+– Specify controls and mitigation strategies safeguarding attack surfaces across the entire AI 
+models, systems, applications, and services lifecycle, including model marketplaces and 
+APIs. 
+This task addresses question 2 in clause 2 above. 
+– Develop lifecycle security guidelines for AI/ML systems (including embedded and 
+embodied deployments) that ensure protection of PII and define stakeholder responsibilities 
+across design, training, deployment, operation, and decommissioning phases. 
+This task addresses question 3 in clause 2 above. 
+– Develop and promote best practices for the full AI/ML development life cycle, including 
+continual learning, human oversight mechanisms, and transparency-enhancing techniques 
+to support secure and trustworthy deployment; extend to governance of DevOps/MLOps 
+pipelines. 
+This task addresses question 4 in clause 2 above. 
+– Develop operational frameworks for auditing, testing, and monitoring AI/ML systems in 
+ICT environments, leveraging AI for rapid threat detection, incorporating testbeds and 
+benchmarks for adversarial evaluation, and providing toolkits with defined indicators to 
+assess and certify security, dependability, and safeguards; include AI-driven red-teaming 
+and adversarial simulation. 
+This task addresses question 5 in clause 2 above. 
+– Specify security requirements, and architectures to ensure confidentiality, integrity, and 
+availability of data while protecting PII in AI environments, supported by lifecycle-aware 
+controls to identify and mitigate PII-related threats and clarify stakeholder accountability.  
+This task addresses question 6 in clause 2 above. 
+– Develop data security requirements, frameworks and countermeasures to address emerging 
+threats in generative and agentic AI systems (including AI-driven cyberattacks such as 
+adaptive malware, phishing, and disinformation) while ensuring both system integrity and 
+the protection of PII and providing stakeholders with technical and operational safeguards; 
+include dual-use risks and malicious repurposing. 
+This task addresses question 7 in clause 2 above. 
+– Define architectural models and a security control plane for agentic AI (covering dynamic 
+authorization, policy enforcement, and trust governance) to ensure safe, accountable 
+autonomy in ICT systems; specify an OSI-like layered model (perception, planning, 
+decision, action); and provide security and trustworthiness for communication protocols 
+between AI models, external services, and among agents to enable a trustworthy and 
+resilient multi-agent ecosystems, in collaboration with relevant SDOs. 
+This task addresses question 8 in clause 2 above. 
+– Issue guidance on secure use of AI/ML in critical ICT-enabled sectors (such as healthcare, 
+transportation, and disaster response) ensuring safeguards that promote dependability and 
+public confidence. 
+This task addresses question 9 in clause 2 above. 
+– Identify and disseminate key security aspects (including general requirements, lifecycle 
+management, trustworthiness, and user confidence) together with foundational principles 
+and mechanisms that build stakeholder confidence and support secure, interoperable, and 
+trustworthy deployment of AI/ML systems in telecommunication/ICT environments. 
+This task addresses question 10 in clause 2 above. 
+– Develop methods, technologies such as data protection techniques, or process designed to 
+protect PII and sensitive data by minimizing its collection, exposure, or identifiability, 
+while still enabling useful data processing, analysis, or sharing. 
+This task addresses question 11 in clause 2 above. 
+– Harmonize terminology, concepts, and reference architectures for AI and ML security 
+within SG17 and in collaboration with external standards bodies and industry consortia, 
+including the development of a common taxonomy for agentic AI security, and technical 
+aspect of AI governance models. 
+This task addresses question 12 in clause 2 above. 
+– Define and maintain a dynamic roadmap for AI/ML security standardization that identifies 
+emerging technical and regulatory needs, coordinates deliverables across SG17 and other 
+ITU-T Study Groups, promotes global interoperability, and supports agile, market-driven 
+adoption and evaluation of AI/ML technologies in ICT environments. 
+This task addresses question 13 in clause 2 above. 
+An up-to-date status of work under this Question will be available in the SG17 work programme 
+(https://www.itu.int/ITU-T/workprog/wp_search.aspx?sp=18&q=16/17). 
+4 Relationships 
+Recommendations: 
+– X-series and other related to security 
+Questions: 
+– All relevant Questions of ITU-T SG17 
+Study groups: 
+– All relevant ITU-T SGs, JCA-AI/ML 
+Standardisation bodies: 
+– ISO/IEC JTC 1/SCs 6, 27, 42, 44 
+– Institute of Electrical and Electronics Engineering (IEEE) 
+– European Telecommunications Standards Institute (ETSI) TC SAI (Securing Artificial 
+Intelligence) 
+– CEN-CENELEC JTC 21 
+– Internet Engineering Task Force (IETF) WG AI Preferences (aipref) 
+– Third Generation Partnership Project (3GPP) 
+– GSM Association (GSMA) 
+– World Wide Web Consortium (W3C) 
+– NFC Forum; National Institute of Standards and Technology (NIST) 
+– Alliance for Telecommunications Industry Solutions (ATIS) 
+– China Communications Standards Association (CCSA) 
+– Telecommunication Technology Committee (TTC) 
+– Telecommunications Technology Association (TTA) 
+WSIS Action Lines: 
+– C5 
+Sustainable Development Goals (SDGs): 
+– SDGs 3, 4, 5, 8, 9, 11 

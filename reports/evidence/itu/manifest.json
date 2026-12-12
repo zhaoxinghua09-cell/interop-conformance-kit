@@ -1,0 +1,30 @@
+{
+  "schema": "xlgd-itu-corpus/1",
+  "fetched": "2026-12-12",
+  "documents": [
+    {
+      "file": "q16_17-en.txt",
+      "sha256": "ea4ff0b8c42507e2cf97c5a181de64ca19c677c1f675073b6a1ea96c7829e188",
+      "bytes": 14465,
+      "source_pdf": "https://www.itu.int/en/ITU-T/studygroups/2025-2028/17/Documents/qtext/q16_17-en.pdf",
+      "title": "SG17 Q16/17 'Artificial intelligence (AI) security'",
+      "note": "text extracted with pypdf; the PDF itself is not stored here"
+    },
+    {
+      "file": "fg-tida-tor.txt",
+      "sha256": "766bea26dac37492d2251456b4c59600c2702da30d30229adf0106bdbfe05eee",
+      "bytes": 24289,
+      "source_pdf": "https://www.ietf.org/lib/dt/documents/LIAISON/liaison-2026-07-01-itu-t-sg-17-iesg-iab-title-ls-update-of-sg17-on-agentic-ai-prior-and-after-the-sg17-5th-plenary-meeting-attachment-6.pdf",
+      "title": "SG17-TD295/PLEN Terms of Reference of FG-TIDA",
+      "note": "text extracted with pypdf; the PDF itself is not stored here"
+    },
+    {
+      "file": "sg17-update-4.txt",
+      "sha256": "85d4a4c0868e8506b8dbeb13ab2c8b650695e731b5c24efe7c8ee8c835dd00e8",
+      "bytes": 54657,
+      "source_pdf": "https://www.ietf.org/lib/dt/documents/LIAISON/liaison-2026-07-01-itu-t-sg-17-iesg-iab-title-ls-update-of-sg17-on-agentic-ai-prior-and-after-the-sg17-5th-plenary-meeting-attachment-4.pdf",
+      "title": "SG17-TD261/PLEN ITU Workshop report (30-31 March 2026)",
+      "note": "text extracted with pypdf; the PDF itself is not stored here"
+    }
+  ]
+}

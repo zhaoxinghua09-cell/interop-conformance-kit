@@ -1,0 +1,83 @@
+[
+ {
+  "title": "Session 1 (09:15–10:30) — Different models for government issued credentials:",
+  "bullets": [
+   "No single model exists for digital identity, and interoperability and practical use cases remain key to adoption.",
+   "Human-centric models, including wallets and verifiable credentials, should support accessibility, usability and user consent.",
+   "Trust frameworks and interoperable foundations are needed to support implementation at scale."
+  ]
+ },
+ {
+  "title": "Session 2 (10:45–12:00) — Towards cross-border interoperability for digital",
+  "bullets": [
+   "Interoperability within and across jurisdictions remains a central challenge for digital identity systems, despite growing efforts to align technical standards and implementation approaches. Cross-border interoperability challenges are frequently policy- and governance-driven, rather than purely technical.",
+   "Trust frameworks, institutional roles, and accountability models differ significantly across regions. Interoperability requires mapping between trust frameworks, assurance levels, and governance arrangements, not just protocol alignment.",
+   "Practical and widely accepted use cases are important to supporting adoption, particularly where digital identity solutions can be used across borders.",
+   "Successful digital identity systems take different forms, but depend on accessibility, usability and trust in everyday use."
+  ]
+ },
+ {
+  "title": "Session 3 (13:30–14:30) — Trust Management: How to scale trust across",
+  "bullets": [
+   "Trust management spans multiple layers, including governance, authoritative sources, lifecycle management, runtime verification, and revocation. Trust management remains constrained by fragmentation across standards, roles and ecosystem arrangements",
+   "Trust evaluation responsibilities are distributed across multiple actors, creating complexity in large-scale ecosystems. Stronger cooperation on trust frameworks is needed to support cross-border and cross- domain scale.",
+   "Interoperability depends on governance, usability and trust mechanisms, not only on technical compatibility. Conceptual tools (e.g. “vectors of trust”) help structure trust requirements but need operationalization."
+  ]
+ },
+ {
+  "title": "Session 4 (14:30–15:30) — Security of wallets",
+  "bullets": [
+   "Wallet security capabilities vary widely across platforms and regions, creating uneven risk profiles. Secure wallet deployment remains challenged by fragmentation across devices, architectures and implementation models.",
+   "Hardware-backed protection, certification and standardization are important to high-assurance wallet security, but raises concerns about fragmentation and vendor lock-in.",
+   "Practical tensions exist between privacy protection and the need for auditability, dispute resolution, and abuse detection. Adoption depends on balancing security with usability, trusted onboarding and scalability."
+  ]
+ },
+ {
+  "title": "Session 5 (15:45–16:45) — Trust frameworks: Towards interoperability at the",
+  "bullets": [
+   "Interoperability at scale requires alignment of policy, legal, and trust frameworks, not only technical standards.",
+   "Practical tools to compare frameworks and identify policy gaps could support implementation and interoperability.",
+   "Comparative analysis can help identify barriers and possible paths towards interoperability. Multi-stakeholder governance models play a key role in sustaining interoperability across borders. Day 1 wrap-up (16:45–17:00) Mr Arnaud Taddei, Chair of ITU-T Study Group 17, and Mr Bilel Jamoussi, Deputy Director of the Telecommunication Standardization Bureau, ITU, concluded the first day of the workshop. Mr Taddei noted the high quality of the presentations and discussions, as well as the strong international interest reflected in the wide geographical diversity of participants. He observed that the day’s discussions had progressed from broad interoperability challenges to more concrete technical and governance approaches, while also highlighting important debates whether decentralized identity should be DLT (distributed ledger technologies) based or not, and how to discuss digital IDs in relation to human rights. In his “hot off the press” feedback, the workshop was described as a “plain success” and a milestone with significant implications for SG17: key standardization needs are identified - include a clearer “identity stack,” actionable items ready for standardization (wallet security configuration, interoperability comparison frameworks), and improved coordination with other SDOs (notably IETF) plus better demystification of X.509. Mr. Bilel Jamoussi highlighted the importance of international connections that support the creation of important events like this workshop and other projects, such as the Open Wallet Forum project. The number of participants in AI For Good has risen dramatically and it is expected for the to be 15,000 this year, up from 11,000 in 2025."
+  ]
+ },
+ {
+  "title": "Session 1 (09:15–10:45) — Defining the layered identity management model for",
+  "bullets": [
+   "Agents require strong identity foundations. Identity stacks (attestation, identification, authentication, delegation, authorization) offer accountability and secure agent actions. o Standardized agent naming schemes and directories like DNS are needed to enable interoperability. o DNS-like discovery and structured naming could support large agent ecosystems while avoiding centralized registries and fragmentation",
+   "Existing Internet infrastructure (e.g. DNS, PKI, OAuth) and workload identity provides useful building blocks but was not designed for autonomous, interacting agents.",
+   "Security and governance must be built in and should consider certificate lifecycle management, threat modelling, mutual authentication, and access control to prevent impersonation, misuse, and attacks.",
+   "Agents act as autonomous workloads, they interact with humans, tools, and other agents, requiring scalable registration, metadata updates, and high-performance resolution mechanisms."
+  ]
+ },
+ {
+  "title": "Session 2 (11:15–12:15) — Challenges on authorization and delegation in the",
+  "bullets": [
+   "Autonomous agents create an accountability gap, as they can act on behalf of human or organizational actors without fitting clearly within existing legal categories.",
+   "Legal solutions alone are impractical, assigning legal personality to agents does not scale, so responsibility must remain with human or organizational actors, supported by traceability, delegation records and verifiable evidence of identity, authority and execution.",
+   "Existing identity frameworks can support early agent deployments, but stronger authentication, authorization and permission models will be needed as agent ecosystems become more complex.",
+   "Delegated authority models, allowing agents to act “on behalf of” entities using token-based identity and authorization mechanisms for acting on behalf of users or organizations, are emerging as a key area of development.",
+   "Implementation remains a major challenge, as developers must integrate identity across human, machine, workload and application layers within cloud-native and agentic AI environments.",
+   "Shared collaboration and testing environments are needed to align identity standards, security practices, and interoperability for scalable agent ecosystems."
+  ]
+ },
+ {
+  "title": "Session 3 (13:30–14:30) — Challenges on authorization and delegation in the",
+  "bullets": [
+   "Current identity and authorization models are not well suited to autonomous agents, as they cannot reliably capture or enforce user intent across multi-step and multi-agent workflows.",
+   "An emerging shared direction is a shift towards intent-based identity and dynamic authorization, with permissions evaluated during execution and access control adapting as agents act autonomously.",
+   "Greater visibility into agent behaviour and context is needed, as hidden intent and opaque tool use can create risks such as prompt injection, over-permissioning and credential leakage.",
+   "New, AI-specific security frameworks and controls (e.g., inspired by MITRE ATT&CK) will be needed to map threats, enforce policies and support safer enterprise-scale deployment of agentic AI."
+  ]
+ },
+ {
+  "title": "Session 4 (14:30–15:45) — Challenges and opportunities to agentic AI trust",
+  "bullets": [
+   "Trust in agentic AI systems depends on governance, jurisdictional accountability, and enforceability, not technology alone.",
+   "Lessons from certificate governance, identifier management, and enterprise trust reveal parallels applicable to agents.",
+   "Agentic AI requires new trust models that go beyond traditional security, combining decentralized identity, multi-party trust evaluation, and cross-domain cooperation to handle autonomous, probabilistic agent behaviour.",
+   "Existing internet governance approaches (IP allocation, telecom certificates, DNS hierarchy) show that scalable trust can be built using globally unique identifiers, layered authorities, and decentralized multi- stakeholder coordination.",
+   "Identity and authentication mechanisms—such as certificates, cryptographic binding, and domain- based verification—are critical to prevent impersonation, fraud, and misuse as AI agents scale communication and automation.",
+   "large-scale adoption of full multi-agent ecosystems with cross-boundary trust will require clear delegation, policy-aligned authorization, auditability, and accountability frameworks, and standards for delegation, interoperability, and shared metadata."
+  ]
+ }
+]

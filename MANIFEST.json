@@ -1,0 +1,207 @@
+{
+  "schema": "xlgd-publish-kit/1",
+  "built_at": "2026-12-12",
+  "entry_point": "python tools/compat_selfcheck.py",
+  "third_party_requirements": [
+    "cbor2",
+    "cryptography"
+  ],
+  "note": "sha256 of every file; no test vectors are vendored, they are fetched from their publishers",
+  "files": [
+    {
+      "path": ".tmp-r1/scitt/permit-scitt.cbor",
+      "sha256": "29d856741669b9fbf899b350c9bf6b378b457113c9d59bdd740a41f7c99cba89",
+      "bytes": 457
+    },
+    {
+      "path": "README.md",
+      "sha256": "912cb7e6777cd76848f37be5ee6012681b4bfe7fb4a352c72d3510326ac339d4",
+      "bytes": 3880
+    },
+    {
+      "path": "reports/INTEROP-DOSSIER-20261212.md",
+      "sha256": "9bd456fe1b07851c47251500305063b5ca5c36f65bf8a7ed6b8224306afcb2fd",
+      "bytes": 5705
+    },
+    {
+      "path": "reports/ITU-DOSSIER-20261212.md",
+      "sha256": "f155a2df999d2f8819e9ffe647d47ef42b1c0ea7b8043728ad418b496fb9935a",
+      "bytes": 4484
+    },
+    {
+      "path": "reports/evidence/itu/fg-tida-tor.txt",
+      "sha256": "766bea26dac37492d2251456b4c59600c2702da30d30229adf0106bdbfe05eee",
+      "bytes": 24289
+    },
+    {
+      "path": "reports/evidence/itu/key-findings.json",
+      "sha256": "f83e1b87e69b5b0f63261a9f12dcc7cc1ab658a915e451bc7803f15c450923fe",
+      "bytes": 9823
+    },
+    {
+      "path": "reports/evidence/itu/manifest.json",
+      "sha256": "67010292638c24be45bab89863caebcef906dcc54d1331624e1ab0de6f7cb38b",
+      "bytes": 1503
+    },
+    {
+      "path": "reports/evidence/itu/q16_17-en.txt",
+      "sha256": "ea4ff0b8c42507e2cf97c5a181de64ca19c677c1f675073b6a1ea96c7829e188",
+      "bytes": 14465
+    },
+    {
+      "path": "reports/evidence/itu/sg17-update-4.txt",
+      "sha256": "85d4a4c0868e8506b8dbeb13ab2c8b650695e731b5c24efe7c8ee8c835dd00e8",
+      "bytes": 54657
+    },
+    {
+      "path": "reports/fg-tida-coverage-20261212.md",
+      "sha256": "dd0c17adbc1eff73caedf6303609e02ad3b8a38d6c316a7a0f2398d5450752ef",
+      "bytes": 6931
+    },
+    {
+      "path": "reports/itu-first-test-20261212.md",
+      "sha256": "ab093eaf2ad265cd06e93fd9bca9e8f74467e3fa749531bb3a8597255e01369d",
+      "bytes": 8505
+    },
+    {
+      "path": "tools/authority_compare.py",
+      "sha256": "7d94190c706e5cf14722b311dce3b34c6e2ca51213433be02a0dd114c36c1ba7",
+      "bytes": 8753
+    },
+    {
+      "path": "tools/cbor_preferred.py",
+      "sha256": "d3829e8617e92365a560cbaff498b32f2d1cbe3bb2346ae1bf4d38781db53099",
+      "bytes": 11756
+    },
+    {
+      "path": "tools/cddl_check.py",
+      "sha256": "47bb290d1ef73c97610413e87421a445851a99524b6a3f69bdda53303088fcb7",
+      "bytes": 5605
+    },
+    {
+      "path": "tools/check-doc-commands.py",
+      "sha256": "e03b6a9f450bd27121d7cbc9346d4f9fabbe3af5e9a6706674a4d05109fd0114",
+      "bytes": 5800
+    },
+    {
+      "path": "tools/checkpoint.py",
+      "sha256": "47cc73d737d2fc3b502fb9294253e57642e8c43a820b65fe30a012184e0ea578",
+      "bytes": 6017
+    },
+    {
+      "path": "tools/compat_selfcheck.py",
+      "sha256": "96dafbe86a9d93b593043257eca64b86b71d5c212cd9d6428784da2e0f13deae",
+      "bytes": 7530
+    },
+    {
+      "path": "tools/conformance_selfcheck.py",
+      "sha256": "8eaecbedd812bc8cfc55cbcb2ac2ec9c7cef75c538e796f1e5112068301e99b9",
+      "bytes": 8502
+    },
+    {
+      "path": "tools/cose_eddsa_check.py",
+      "sha256": "d82d1604c413b4254a2f5ecc1479dbf09d28a724d0eb1c4cf331e03e1881e8d9",
+      "bytes": 3385
+    },
+    {
+      "path": "tools/cose_sign1_check.py",
+      "sha256": "24fce040a77d3ddae48dd4589d1d8935cf1df36d88c63722a91b62e20834b083",
+      "bytes": 10379
+    },
+    {
+      "path": "tools/fetch_interop_vectors.py",
+      "sha256": "34217cdd6fdd0dfa0966ef40cf35d2ee6188970e887829389a148280b434f24c",
+      "bytes": 7432
+    },
+    {
+      "path": "tools/fetch_local_vectors.py",
+      "sha256": "ab19e07e2137d0e5f414327e256f27e1b133f28743731fb5d42cec462e8a63e9",
+      "bytes": 6555
+    },
+    {
+      "path": "tools/fg_tida_coverage.py",
+      "sha256": "2c52ae435d605c58afe7af9acfafd6c001ec7dc012e4193e9f467bda83332278",
+      "bytes": 9584
+    },
+    {
+      "path": "tools/interop_bidirectional.py",
+      "sha256": "f2360f43c849851b7a8e7096db62f96fcd601e745db470c45e982983abc8265e",
+      "bytes": 4632
+    },
+    {
+      "path": "tools/interop_cll_receipt.py",
+      "sha256": "007866bf531fe6d1aa17f7e1adc51c18f318a7701ae06c5d353835a1b3f8008c",
+      "bytes": 3615
+    },
+    {
+      "path": "tools/interop_receipt_v1.py",
+      "sha256": "f0456689b418ed52e5693505cb56b829f3bd90b4316f885204daca0e26260790",
+      "bytes": 4020
+    },
+    {
+      "path": "tools/interop_scitt_cose.py",
+      "sha256": "1cd4132bcaca250953257f2c41474939cbccc90d6406768ef42dfce045e4a1ff",
+      "bytes": 9252
+    },
+    {
+      "path": "tools/itu_q16_coverage.py",
+      "sha256": "5f3da8aade5b4ef4e9a370437a80cb7de2b64bba50c2d51ef0b6235f96af1db1",
+      "bytes": 6397
+    },
+    {
+      "path": "tools/itu_workshop_coverage.py",
+      "sha256": "a159d0d63a179480c9414011af9c073d4cbcd5f688c1cd36b3e44816e07485c1",
+      "bytes": 9388
+    },
+    {
+      "path": "tools/jcs.py",
+      "sha256": "e7350f0fc1ee3b6430bb176d30481e42010560b30a8f1cea34e68117e7ed45a0",
+      "bytes": 4354
+    },
+    {
+      "path": "tools/jcs_conformance.py",
+      "sha256": "4d99abd52d473ea56c6bc600a8f1adb9b4d9060131198b6d4f555557cd8ca106",
+      "bytes": 2080
+    },
+    {
+      "path": "tools/merkle_receipt.py",
+      "sha256": "45e5daf84d9d4468d1a42ccde13aa76ff5f6f65a0a8643ca711d3829eb851863",
+      "bytes": 34868
+    },
+    {
+      "path": "tools/passport_to_permit.py",
+      "sha256": "8b07dff670aa257828839e64c5283af44fc7f413e607e9dd43784968ce8d3ec0",
+      "bytes": 4148
+    },
+    {
+      "path": "tools/permit_lite_check.py",
+      "sha256": "09ddfd13fa959f484fa7b4ad2dd74bdc1ac66c78bbf85dec9a50c72dfbe2c49f",
+      "bytes": 4430
+    },
+    {
+      "path": "tools/scitt_lite.py",
+      "sha256": "1dd652c83460304677e6da5ca0e78917ddd0b3037c993ff195818344d97174e1",
+      "bytes": 14165
+    },
+    {
+      "path": "tools/trust_passport.py",
+      "sha256": "aac11b21bcd12c44c86eb7491a27a3d936001a7db0e999aa8eb28a575b136dcc",
+      "bytes": 8278
+    },
+    {
+      "path": "tools/validate_evidence.py",
+      "sha256": "17f9e67e170b955aee4c5179e5ce2737842cec9c84299e6e73a71c4f481a9a8a",
+      "bytes": 8620
+    },
+    {
+      "path": "tools/vc2_lite_check.py",
+      "sha256": "acba6dbd85f1628c1e1a9a81c4a6141d74d01d9560db49aa9acfdffff7299474",
+      "bytes": 13967
+    },
+    {
+      "path": "tools/witness.py",
+      "sha256": "e3aecfdf9617a905695558cdb3578b2c627644528787751d49c682a6c4f82f9a",
+      "bytes": 6996
+    }
+  ]
+}

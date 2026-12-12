@@ -1,0 +1,677 @@
+ 
+INTERNATIONAL TELECOMMUNICATION UNION  
+TELECOMMUNICATION 
+STANDARDIZATION SECTOR 
+STUDY PERIOD 2025-2028 
+SG17-TD261/PLEN 
+STUDY GROUP 17 
+Original: English 
+Question(s): All/17 Geneva, 1-10 June 2026 
+TD 
+Source: TSB 
+Title: Draft report of ITU Workshop on Trustable and Interoperable Digital Identities 
+for Human and Agentic AI (Geneva, 30-31 March 2026) 
+Contact: TSB E-mail: tsbsg17@itu.int 
+ 
+Abstract: This TD contains draft report of ITU Workshop on Trustable and Interoperable 
+Digital Identities for Human and Agentic AI (Geneva, 30-31 March 2026) for 
+information.  
+ 
+ 
+ITU Workshop on “Trustable and Interoperable Digital 
+Identities for Human and Agentic AI” 
+Geneva, Switzerland | 30–31 March 2026 
+Overview 
+The International Telecommunication Union organized a two-day workshop on “Trustable and interoperable 
+digital Identities for human and agentic AI” at ITU Headquarters in Geneva, with the aim of advancing global 
+dialogue on trust, interoperability, and standardization for digital identity in a rapidly evolving landscape that 
+now includes agentic AI.  
+The programme of this workshop was organized across two thematic days: 
+• Day 1 (30 March): the human digital identity domain (government credentials, cross-border 
+interoperability, trust management, wallet security, trust frameworks).  
+• Day 2 (31 March): agentic AI digital identity (layered identity models, authorization/delegation, trust 
+management & governance, and “connecting the dots” between human and agent identities).  
+DAY 1 — Monday, 30 March 2026 (Human digital identity 
+domain)  
+Opening remarks (09:00–09:15) 
+
+- 2 - 
+SG17-TD261/PLEN 
+In opening remarks, Seizo Onoe highlighted the importance of digital IDs which underpin  inclusion and 
+essential services (healthcare, education, financial services) and noted that emerging AI agents increase the 
+urgency for standards to keep pace, positioning ITU-T Study Group 17 as a key venue for security standards 
+that consider both humans and AI agents.  
+Mr Arnaud Taddei, Chair of ITU-T Study Group 17, noted that the two-day workshop was convened to advance 
+the global dialogue on trust, interoperability and standardization in the evolving digital identity landscape. He 
+framed the challenge as being unable to reliably tell “who we are going to talk to” (human vs AI agent), 
+described the need for “entanglement” of autonomous agents with accountable humans/organizations through 
+cryptographic identity and enforceable boundaries, and emphasized that, building on ITU-T SG17’s 
+longstanding work in cybersecurity, identity management and trust frameworks, the initiative seeks to bring 
+together a broad range of stakeholders to examine technical architectures, trust and assurance models, policy 
+considerations and cross-domain interoperability. He further underlined that this workshop constitutes the first 
+in a series of three workshops on this subject, to be followed by workshops on 2 June 2026 and 9 July 2026. 
+Session 1 (09:15–10:30) — Different models for government issued credentials: 
+From physical to digital 
+This session focused on understanding the transition of legal identity documents from physical formats to 
+digital credentials stored in wallets. It explored the current state of digitalization of government-issued 
+credentials such as passports, driving licenses, visas and identity cards, and examined the different models used 
+to represent and manage these credentials in digital form. 
+Speakers: 
+Moderator: Debora Comparin  
+• Stephanie de Labriolle — “Giving voice to digital identity”  
+• David Kelts — “Implementation tracker map”  
+• Gail Hodges — “Human centric digital identity for governments”  
+• Marie Eichholtzer — “Making Digital Credentials Work for Everyone”  
+• Anthony Carmoy — “Aptitude EU Large Scale Pilot: The European wallets map”  
+Speaker-specific highlights (from transcript + AI summary): 
+• Stephanie de Labriolle Executive Director, Secure Identity Alliance (SIA), described the SIA’s long-
+running work with governments on identity systems, emphasized that there is no single model for 
+digital identity, but rather a broader ecosystem in which certain patterns of success are emerging, 
+including interoperability among government systems. She underlined the demonstrated value of 
+digital identification and noted that, in a fragmented global environment, open collaboration that takes 
+account of sovereignty and geopolitical realities is essential to building trust. 
+• David Kelts, Chair, mDL/Ecosystem Committee, provided a U.S. perspective through Secure Technology 
+Alliance (STA)’s work on mDL ecosystem momentum. He observed that, in the absence of mandates, 
+adoption has been driven largely by incentives and the expansion of practical use cases, including 
+acceptance by the Transportation Security Administration at many airports across the country. He also 
+pointed to competing standards, privacy concerns and negative public perceptions as factors that 
+continue to slow further development and uptake, and the need for clearer requirements/certification 
+to reduce relying party hesitancy. 
+- 3 - 
+SG17-TD261/PLEN 
+• Gail Hodges, Executive Director, OpenID Foundation, highlighted the Foundation’s consensus-based 
+standards development process, which brings together stakeholders from digital platforms, identity 
+providers, consortia and governments. She emphasized the importance of human-centric digital identity 
+based on verifiable credentials and wallet architectures that enable user consent and support more 
+decentralized models. She also underlined the need for an underlying trust framework with end-to-end 
+cryptographic capabilities, together with technical requirements that can support adaptation of digital 
+identity systems across different local ecosystems. 
+• Marie Eichholtzer, Senior Digital Development Specialist, World Bank, emphasized the need to 
+improve accessibility in digital identification, noting that one in ten people still lacks any form of ID and 
+that 2.8 billion people do not have access to digital ID. She underlined that progress should be 
+measured not only by ownership, but also by usage and impact, as adoption often remains limited in 
+practice. She also noted that verifiable credentials could help address low usage and emerging gender 
+gaps by enabling privacy-preserving, portable and offline use cases, provided they are applied 
+selectively and without adding complexity. 
+• Anthony Carmoy, Technical Director, France Titres – Agence nationale des titres sécurisés (ANTS), 
+highlighted ongoing European efforts to test digital wallet interoperability across countries through 
+practical use cases, including travel, mobility and financial services. He emphasized that expanding 
+relevant use cases is essential to driving adoption and noted that wallets are expected to support 
+multiple credentials and facilitate easier access to government services. He also observed that countries 
+are at different stages of readiness, which underscores the importance of interoperability, standards 
+harmonization and integration with existing payment and identity infrastructures. 
+Key findings: 
+• No single model exists for digital identity, and interoperability and practical use cases remain key to 
+adoption. 
+• Human-centric models, including wallets and verifiable credentials, should support accessibility, 
+usability and user consent. 
+• Trust frameworks and interoperable foundations are needed to support implementation at scale. 
+Session 2 (10:45–12:00) — Towards cross-border interoperability for digital 
+identity and credentials 
+This session discussed approaches for designing a path towards cross-border acceptance of digital identity and 
+credentials. It examined how interoperability can be achieved across jurisdictions and reviewed current 
+developments in digital identity frameworks around the world. 
+Speakers: 
+Moderator: Yang, Xiaoya — ITU 
+• Paolo De Rosa — European Commission  
+• Anthony Carmoy — France Titres/ANTS  
+• Joni Brennan — DIACC (Canada)  
+• Sven Stucki — Procivis AG  
+• Xiaoyu You — CAICT  
+• Hiroshi Takechi — NEC  
+• Jin Sang Park — KISA  
+- 4 - 
+SG17-TD261/PLEN 
+Speaker-specific highlights: 
+• Paolo De Rosa, Policy Officer, European Commission, noted that the eIDAS framework enabled 
+Member States to develop national digital identity systems, but that these systems remained 
+insufficiently interoperable and underused. He explained that the European Digital Identity Framework 
+seeks to address these challenges through a common wallet architecture, shared technical requirements 
+and certification arrangements to support interoperability across the European Union. He also 
+emphasized the importance of privacy by design, legal validity across the Union, open-source reference 
+implementation, and practical use cases to support both public- and private-sector adoption. 
+• Anthony Carmoy, Technical Director, France Titres – Agence nationale des titres sécurisés (ANTS), 
+highlighted the adoption of France Identité by 4 million users and noted that the wallet is already being 
+used in practical scenarios, including identity checks on trains and online voting. He emphasized that 
+privacy is a core feature of the system, including the possibility of age verification through attestations 
+that confirm majority without disclosing the user’s exact age. He also noted that France Identité seeks 
+to address standards fragmentation by supporting multiple standards and verification methods, while 
+progressively expanding functionality and the range of credentials and services available through the 
+wallet. 
+• Joni Brennan, President of the Digital ID and Authentication Council of Canada (DIACC), noted that 
+digital identification could help address fraud challenges in Canada, including synthetic identity fraud in 
+credit applications. She explained that Canada is pursuing a federated approach aimed at enabling 
+interoperability across provincial systems, supported in many cases by public-private collaboration. She 
+also emphasized the importance of privacy by design, maintaining non-digital alternatives and 
+promoting digital sovereignty, while noting growing use of digital services in government-to-citizen 
+interactions. 
+• Sven Stucki, Chief Technology Officer, Procivis AG, noted that Switzerland is developing a digital wallet 
+following the 2021 referendum and is placing strong emphasis on interoperability with European 
+systems. He highlighted the importance of public engagement in the development process, including 
+through open discussions on GitHub. He compared Switzerland and EU technology stacks and stressed 
+standards/conformance/interoperability as separate layers; his slides list stacks such as OpenID4VC, IETF 
+SD-JWT VC, ISO mDL/18013, X.509 identifiers, and differing trust mechanisms (trusted lists vs trust 
+statements), and observed that, while the Swiss approach shares important foundations with European 
+models, it includes specific features in areas such as trust management, including the use of a single 
+trust statement.  
+• Xiaoyu You, China Academy of Information and Communications Technology (CAICT), noted that 
+China’s digital identity ecosystem is already highly digitalized, with multiple forms of mobile-based 
+credentials in use, including digital identity cards, driver’s licences, social security cards and health cards. 
+He observed that the current system relies largely on PKI-based identity models, while growing 
+attention is also being given to blockchain-based and self-sovereign identity approaches. He further 
+highlighted support for identity use cases beyond individuals, including organizations, products, devices 
+and supply chains, and emphasized the importance of cross-border interoperability and emerging 
+applications such as identities for AI agents. 
+• Hiroshi Takechi, NEC, noted the broad deployment of Japan’s digital identity card, with more than 100 
+million cards issued and penetration reaching around 80 per cent. He highlighted the system’s high 
+assurance level and its expanding use across additional sectors, including health insurance, and noted 
+Japan’s integration with Apple Wallet as a further step in usability and adoption. He also emphasized 
+that multilateral forums such as ITU can help address remaining challenges related to cross-border 
+verification, legal equivalence and technical standardization. 
+- 5 - 
+SG17-TD261/PLEN 
+• Jin Sang Park, Deputy General Researcher, Korea Internet & Security Agency (KISA), presented the 
+Korean Blockchain Trust Framework (KBTF) as a cloud-based shared infrastructure designed to enable 
+public sector organizations to use blockchain services without building separate systems. He noted that 
+the framework provides Blockchain-as-a-Service through a common wallet environment and helps 
+address interoperability challenges that arose under earlier fragmented approaches. He also 
+emphasized that the framework incorporates security and governance requirements, including cloud 
+security certification, vulnerability assessment, smart contract audit and performance testing, with the 
+longer-term objective of expanding blockchain-based public services. 
+Key findings: 
+• Interoperability within and across jurisdictions remains a central challenge for digital identity systems, 
+despite growing efforts to align technical standards and implementation approaches. Cross-border 
+interoperability challenges are frequently policy- and governance-driven, rather than purely technical. 
+• Trust frameworks, institutional roles, and accountability models differ significantly across regions. 
+Interoperability requires mapping between trust frameworks, assurance levels, and governance 
+arrangements, not just protocol alignment. 
+• Practical and widely accepted use cases are important to supporting adoption, particularly where digital 
+identity solutions can be used across borders. 
+• Successful digital identity systems take different forms, but depend on accessibility, usability and trust in 
+everyday use. 
+Session 3 (13:30–14:30) — Trust Management: How to scale trust across 
+ecosystems? 
+This session explored how trust can be managed and scaled across digital identity ecosystems. It aimed to 
+foster international collaboration towards cross-domain trust and to discuss approaches that support trusted 
+interactions across different identity environments. 
+Speakers: 
+Moderator: Arnaud Taddei, Chair, ITU-T Study Group 17 | Global Security Strategist, Broadcom Europe 
+• Giuseppe de Marco — “Trust management in EUDI wallet ecosystem”  
+• David Kelts — “The 6 vectors of trust”  
+• Debora Comparin — ITU-T XSTR.gidi technical report (globally interoperable digital identity)  
+• Tunji Durodola — Interoperable trust frameworks (OpenID Federation, X.509, Trust Lists, wallet 
+attestations)  
+Speaker-specific highlights: 
+• Giuseppe de Marco, Technical Project Manager, Italian Digital Transformation Department, highlighted 
+that the European eIDAS trust management model relies on hierarchical trust lists coordinated through 
+national authorities, which can support scaling across many organizations. He noted, however, that 
+overlapping roles, duplicated information and reliance on cached certification data contribute to 
+fragmentation and limited interoperability. He emphasized that, without greater harmonization across 
+the ecosystem, wallets risk remaining confined to their national contexts. 
+• David Kelts, Chair of the mDL/Ecosystem Committee, Secure Technology Alliance (STA), presented the 
+“6 vectors of trust” as a framework to reason about trust requirements in wallet ecosystems. He 
+emphasized that interoperability must extend beyond technical data exchange to include usability, user 
+- 6 - 
+SG17-TD261/PLEN 
+experience and trust management across jurisdictions. He noted that differences in standards and 
+technologies can create confusion for both users and relying parties. He also described trust as 
+operating through multiple interaction vectors among wallets, readers, signers and the actors behind 
+them, supported by governance arrangements that may be public- or market-driven.  
+• Debora Comparin, Chair of WP1/17, Thales, noted that the ITU initiative (XSTR.gidi) seeks to 
+identify governance models that can address fragmentation and support cross-border trust 
+management for digital identity including non-humans/agents. She emphasized the importance 
+of direct participation by member States and of drawing on lessons from established global 
+governance models. She also underlined that the planned survey of national approaches to 
+trust management is intended to inform future proposals for improved interoperability. 
+• Tunji Durodola, Technical Lead, Secure Identity Alliance  (SIA) stressed that technically sound identity 
+initiatives may still fail in the absence of durable governance, strong infrastructure and sustained policy 
+continuity. He noted that the proliferation of standards, protocols and vendor-driven approaches can 
+further fragment ecosystems and make interoperability more difficult. He presented the Sovereign 
+Identity Hub as a modular approach intended to separate transaction functions from underlying 
+technologies, while cautioning against concentrating trust in centralized intermediaries. 
+Key findings: 
+• Trust management spans multiple layers, including governance, authoritative sources, lifecycle 
+management, runtime verification, and revocation. Trust management remains constrained by 
+fragmentation across standards, roles and ecosystem arrangements 
+• Trust evaluation responsibilities are distributed across multiple actors, creating complexity in large-scale 
+ecosystems. Stronger cooperation on trust frameworks is needed to support cross-border and cross-
+domain scale. 
+• Interoperability depends on governance, usability and trust mechanisms, not only on technical 
+compatibility. Conceptual tools (e.g. “vectors of trust”) help structure trust requirements but need 
+operationalization. 
+Session 4 (14:30–15:30) — Security of wallets 
+This session analysed the current technological options for securing digital wallets and the credentials they 
+contain. It also examined the potential gap between the levels of security achievable in different regions of the 
+world. 
+Speakers: 
+Moderator/opening: Gil Bernabeu, Chief Technology Officer, GlobalPlatform  
+• Catherine Vlasov — Android/StrongBox for wallets  
+• Fabien Deboyser — NXP security certification considerations  
+• Yann Bouan — IDAKTO  
+• Eric Verheul — "Security Challenges in HSM-Based Wallets and How to Solve Them"  
+Speaker-specific highlights: 
+• Gil Bernabeu, Chief Technology Officer, GlobalPlatform,  emphasized that the security of digital wallets 
+is shaped by fragmented smartphone hardware and the wide range of available deployment models. He 
+noted that embedded secure elements can provide a strong root of trust, while also raising sovereignty 
+- 7 - 
+SG17-TD261/PLEN 
+considerations when access depends on device manufacturers. He further underlined the importance of 
+certification and standardization in ensuring consistent levels of trust and security across technologies. 
+• Catherine Vlasov, Senior Software Engineer, Android Platform Security, Google, highlighted the role of 
+Android in reducing fragmentation by providing common APIs and secure hardware interfaces for 
+digital identity wallets. She explained that the StrongBox model allows wallet providers to rely on 
+certified hardware through a standardized software layer, thereby improving interoperability and 
+scalability across the Android device ecosystem while avoiding vendor lock-in. She also noted that these 
+capabilities are already sufficiently mature to support current wallet deployments in some jurisdictions. 
+• Fabien Deboyser, Security Certification Expert, NXP Semiconductors, emphasized that secure elements 
+can support several deployment models for digital identity wallets while providing hardware-based 
+protection and trusted authentication. He underlined that high-assurance regulatory requirements call 
+for strong protection against advanced attacks, as well as privacy-preserving, resilient and user-
+controlled architectures. He also noted that secure hardware may have an important role in protecting 
+future AI-related identity use cases.  
+• Yann Bouan, Chief Strategy Office, IDAKTO, noted that adoption of digital wallets depends not only on 
+security, but also on usability in everyday interactions. He emphasized that high-assurance mechanisms 
+may be reserved for sensitive operations, while lower-friction methods can support routine access to 
+services. He also underlined the continuing importance of trusted onboarding and user control, while 
+pointing to remaining questions around the assurance of software-based components. 
+• Eric Verheul, Founder & Cryptography Researcher, Wellet, highlighted several structural security 
+weaknesses in server-side HSM-based wallet architectures, including risks related to PIN handling, 
+repudiation, scalability and vendor lock-in. He presented an alternative approach intended to keep 
+authentication data protected within the HSM while enabling verifiable consent and more efficient 
+operation. He emphasized that addressing these issues is important both for security assurance and for 
+scalable deployment. 
+Key findings: 
+• Wallet security capabilities vary widely across platforms and regions, creating uneven risk profiles. 
+Secure wallet deployment remains challenged by fragmentation across devices, architectures and 
+implementation models. 
+• Hardware-backed protection, certification and standardization are important to high-assurance wallet 
+security, but raises concerns about fragmentation and vendor lock-in. 
+• Practical tensions exist between privacy protection and the need for auditability, dispute resolution, and 
+abuse detection. Adoption depends on balancing security with usability, trusted onboarding and 
+scalability. 
+Session 5 (15:45–16:45) — Trust frameworks: Towards interoperability at the 
+policy level 
+This session focused on identifying differences in policy and regulatory approaches related to digital wallets 
+across regions. The discussion examined how trust frameworks at the policy level may support interoperability 
+between digital identity ecosystems. 
+Speakers (per programme webpage): 
+Moderator: Debora Comparin, WP1/17 Chair, Thales 
+- 8 - 
+SG17-TD261/PLEN 
+• Gail Hodges — trust framework analysis across countries  
+• Rachelle Sellung — SIDI Hub tooling demo  
+• Gilad Rosner — comparative framework (EUDI vs Aadhaar)  
+Speaker-specific highlights: 
+• Gail Hodges, Executive Director, OpenID Foundation (OIDF), emphasized that shared trust frameworks 
+are a foundation for cross-border digital identity interoperability. She noted that, although jurisdictions 
+tend to include similar core components, they differ in how legal, governance and assurance layers are 
+structured. She also highlighted the importance of standardizing assurance and authentication 
+metadata and of developing tools to help governments identify and address interoperability gaps. 
+• Rachelle Sellung, Senior Scientist Researcher, Fraunhofer Institute, presented SIDI Hub’s interactive 
+tools (Framework Reference Guide and Compatibility Check) for turning qualitative trust-framework 
+research into practical tools to help jurisdictions compare trust frameworks and identify gaps toward 
+interoperability.  She described a reference guide and compatibility-check mechanism intended to help 
+policymakers compare national approaches, identify differences and develop action plans. She also 
+noted interest in tools that could provide more direct and actionable support to governments. 
+• Gilad Rosner, Principal Consultant, Fime / Consult Hyperion, defined interoperability as cross-
+jurisdiction credential acceptance. He presented a structured comparative analysis framework of 
+interoperability (general/regulatory/commercial/technical) between the European Digital Identity Wallet 
+ecosystem and India’s Aadhaar system. He highlighted that differences in governance, assurance, 
+privacy and participation models create challenges that go beyond technical compatibility. He noted 
+that further analysis is needed to identify barriers and possible paths towards interoperability. 
+Key findings: 
+• Interoperability at scale requires alignment of policy, legal, and trust frameworks, not only technical 
+standards. 
+• Practical tools to compare frameworks and identify policy gaps could support implementation and 
+interoperability.  
+• Comparative analysis can help identify barriers and possible paths towards interoperability. 
+Multi-stakeholder governance models play a key role in sustaining interoperability across borders. 
+Day 1 wrap-up (16:45–17:00) 
+Mr Arnaud Taddei, Chair of ITU-T Study Group 17, and Mr Bilel Jamoussi, Deputy Director of the 
+Telecommunication Standardization Bureau, ITU, concluded the first day of the workshop.  
+Mr Taddei noted the high quality of the presentations and discussions, as well as the strong international 
+interest reflected in the wide geographical diversity of participants. He observed that the day’s discussions had 
+progressed from broad interoperability challenges to more concrete technical and governance approaches, 
+while also highlighting important debates whether decentralized identity should be DLT (distributed ledger 
+technologies) based or not, and how to discuss digital IDs in relation to human rights. In his “hot off the press” 
+feedback, the workshop was described as a “plain success” and a milestone with significant implications for 
+SG17: key standardization needs are identified - include a clearer “identity stack,” actionable items ready for 
+standardization (wallet security configuration, interoperability comparison frameworks), and improved 
+coordination with other SDOs (notably IETF) plus better demystification of X.509. 
+- 9 - 
+SG17-TD261/PLEN 
+Mr. Bilel Jamoussi highlighted the importance of international connections that support the creation of 
+important events like this workshop and other projects, such as the Open Wallet Forum project. The number of 
+participants in AI For Good has risen dramatically and it is expected for the to be 15,000 this year, up from 
+11,000 in 2025. 
+DAY 2 — Tuesday, 31 March 2026 (Agentic AI digital identity 
+domain)  
+Opening and context setting (09:00–09:15) 
+Day 2 focused on authorization frameworks, DNS infrastructure, and agent identity management; the framing 
+emphasized the need for coordination and a robust identity stack for agents.  
+Ms Debora Comparin, Chair of Working Party 1 of ITU-T Study Group 17 and Standardization Expert, Thales, 
+opened the second day of the workshop by highlighting the rapid development of agentic AI and the need to 
+organize research and standardization efforts accordingly. She emphasized the importance to bridge the gap 
+between research and standards communities, prioritizing ethical and governance considerations alongside 
+technical work, and focusing on practical use cases to guide future standards development, particularly 
+enterprise autonomous workflows, healthcare applications and scientific research agents. 
+Session 1 (09:15–10:45) — Defining the layered identity management model for 
+agentic AI 
+This session focused on defining a layered model for identity management of Agentic AI. The discussion 
+explored how identity management concepts may be structured to support the operation and interaction of 
+Agentic AI systems. 
+Speakers: 
+Moderator/opening: Debora Comparin  
+• Ken Huang — “Agent Name Service (ANS) - A universal Directory for Secure AI Agent Discovery”  
+• Jiaming Ye — "Problems statement and requirements analysis of DNS for Internet of Agents (IoA)" 
+• Nic Williams — DNS-based trust & governance framing  
+• Yaroslav Rosomakho — OAuth 2.0 authorization perspectives  
+Speaker-specific highlights: 
+• Debora Comparin proposed a working definition of an agent as an autonomous software entity that 
+interprets user goals, formulates intent and executes actions, including through external tools or other 
+agents, to achieve outcomes on a user’s behalf.  
+She emphasized that identity for such agents must support not only authentication, but also 
+accountability. In this context, she outlined an agent identity stack comprising attestation, identification, 
+authentication, delegation and authorization, with authorization described as the final operational 
+objective. She also highlighted the need to consider multiple identity layers, including protocol, logical, 
+- 10 - 
+SG17-TD261/PLEN 
+service and workload identities, to achieve more granular accountability and appropriate credentialing 
+across agent ecosystems. 
+• Ken Huang, CEO & Chief AI Officer, DistributedApps.ai | Co-Chair, AI Safety Working Groups, Cloud 
+Security Alliance, presented the Agent Name Service, a novel architecture based on DNS for AI agent 
+registration, secure discovery, interaction, and lifecycle management. It includes a formalized agent 
+registration and renewal mechanism for lifecycle management, a structured agent name scheme 
+including protocol, unique identifier, capability, provider and version information, and PKI-based 
+verification to enable trusted resolution of agent metadata and endpoints. He also emphasized the 
+importance of governance, lifecycle management and threat mitigation, including protection against 
+impersonation, registry poisoning and denial-of-service attacks to such an infrastructure. 
+• Jiaming Ye, China Mobile emphasized that rapid growth of AI agents will require scalable mechanisms 
+for naming, registration and discovery. He suggested that existing DNS infrastructure could provide a 
+foundation for this emerging “Internet of Agents” by supporting global identifiers, capability-based 
+hierarchical naming and secure, automated discovery with frequently updated metadata. He further 
+noted that discovery systems for agents will need to take account of capabilities, preferences, load 
+balancing and high-volume parallel queries, particularly where complex task chains involve multiple 
+agents. He also underlined the importance of mutual authentication, integrity protection and strict 
+access control, while pointing to a possible longer-term evolution in which DNS-like infrastructure could 
+support more dynamic orchestration functions. 
+• Nic Williams, Senior Architect, Infoblox, argued that work on agent identity and discovery should build 
+on existing DNS standards and operational practice rather than creating entirely new mechanisms. He 
+noted that the absence of standardized naming and discovery approaches risks creating fragmented 
+ecosystems, hard-coded integrations and closed "walled gardens" for AI agents. In his view, DNS could 
+serve as a decentralized discovery fabric by publishing agent metadata through existing mechanisms, 
+thereby supporting inventory, governance, authentication metadata and interoperability across 
+organizational boundaries. He also emphasized the operational advantages of an incremental approach 
+based on current infrastructure, including the possibility of using DNSSEC and related mechanisms to 
+strengthen trust while avoiding dependence on centralized registries. 
+• Yaroslav Rosomakho, Chief Scientist, Zscaler, presented OAuth 2.0 authorization frameworks and 
+privacy considerations for agent authentication, prompting discussion about how existing protocols 
+map to agent requirements. He proposed approaching AI agents as workloads that should be managed 
+using established identity, authentication and authorization concepts rather than entirely new AI-
+specific security models. He outlined a framework comprising identifiers, credentials, attestation, 
+authentication, authorization and auditing or monitoring, and stressed the importance of avoiding static 
+API keys in favour of workload identities, certificates or tokens that support secure provisioning and 
+rotation. He further highlighted the value of reusing existing standards, including mTLS and application-
+layer authentication methods, while recognizing trade-offs in deployability and assurance. He also 
+emphasized delegated authorization, short-lived credentials, privacy controls and monitoring as 
+important governance mechanisms for constraining agent actions and supporting secure operations. 
+• Q&A discussion highlighted identity differences for ephemeral vs long-lived agents, and questions 
+about metadata discovery and key provisioning.  
+Key findings: 
+• Agents require strong identity foundations. Identity stacks (attestation, identification, authentication, 
+delegation, authorization) offer accountability and secure agent actions.  
+- 11 - 
+SG17-TD261/PLEN 
+o Standardized agent naming schemes and directories like DNS are needed to enable 
+interoperability.  
+o DNS-like discovery and structured naming could support large agent ecosystems while avoiding 
+centralized registries and fragmentation 
+• Existing Internet infrastructure (e.g. DNS, PKI, OAuth) and workload identity provides useful building 
+blocks but was not designed for autonomous, interacting agents. 
+• Security and governance must be built in and should consider certificate lifecycle management, threat 
+modelling, mutual authentication, and access control to prevent impersonation, misuse, and attacks.  
+• Agents act as autonomous workloads, they interact with humans, tools, and other agents, requiring 
+scalable registration, metadata updates, and high-performance resolution mechanisms. 
+Session 2 (11:15–12:15) — Challenges on authorization and delegation in the 
+context of agentic AI (Part 1) 
+This session focused on identifying challenges and standardization gaps on authorization and delegation for 
+agentic AI. It examined how this could be structured and managed within digital identity and trust ecosystems. 
+Speakers (per programme webpage): 
+Moderator: Abbie Barbir, Rapporteur of Question 10/17 " Digital identity management" 
+• Zoltan Precsenyi — “Asserting the rule of law in tomorrow’s agentic world”  
+• Bjorn Hjelm — "Use cases on Agentic AI" 
+• Sarah Evans — “Observations from the Industry Interconnects subworkgroup within the LF AGNTCY 
+Identity working group” 
+Speaker-specific highlights: 
+• Zoltan Precsenyi, Director of Privacy, Elastic, emphasized that agentic AI challenges established legal 
+concepts because autonomous agents can act on behalf of human or organizational actors without 
+fitting neatly into existing categories of subject or object. He highlighted an emerging accountability 
+gap and argued that responsibility should remain with human or organizational actors, supported by 
+traceability, delegation records and verifiable evidence of authorization and execution. He also 
+emphasized that technical standards should embed accountability, identity, authorization, logging, and 
+“digital power of attorney” concepts into infrastructure to enforce “law as code”. 
+• Bjorn Hjelm, OpenID Foundation (OIDF), noted that the OpenID Foundation is examining identity 
+challenges raised by AI agents through ongoing community work. He highlighted governance and 
+accountability gaps and emphasized the need for stronger authentication, authorization and permission 
+models as agent ecosystems become more complex. He also pointed to delegated authority standards 
+and token-based claims as a promising way to allow agents to act on behalf of other entities within 
+existing identity frameworks.  
+• Sarah Evans, Distinguished Engineer, Dell Technologies | Co-Lead Identity Working Group, LF AGNTCY, 
+noted that work within the Linux Foundation and related open-source communities points to multiple 
+identity layers that must be considered simultaneously, including human identity, machine or workload 
+identity, and application identity across cloud-native and AI development environments. She also 
+observed that the AI stack is expanding to include model lifecycle management, data infrastructure, 
+attestation and runtime security, all of which require more integrated identity and access controls. In 
+- 12 - 
+SG17-TD261/PLEN 
+this context, she emphasized the need for shared collaboration and testing environments to help align 
+standards, implementations and enterprise interoperability across the ecosystem.  
+• Further discussion surfaced legal/technical challenges of accountability, liability, and policy enforcement 
+when agents act on behalf of humans or organizations, and highlighted authorization/delegation as a 
+key gap area. 
+Key findings: 
+• Autonomous agents create an accountability gap, as they can act on behalf of human or organizational 
+actors without fitting clearly within existing legal categories. 
+• Legal solutions alone are impractical, assigning legal personality to agents does not scale, so 
+responsibility must remain with human or organizational actors, supported by traceability, delegation 
+records and verifiable evidence of identity, authority and execution. 
+• Existing identity frameworks can support early agent deployments, but stronger authentication, 
+authorization and permission models will be needed as agent ecosystems become more complex. 
+• Delegated authority models, allowing agents to act “on behalf of” entities using token-based identity 
+and authorization mechanisms for acting on behalf of users or organizations, are emerging as a key 
+area of development. 
+• Implementation remains a major challenge, as developers must integrate identity across human, 
+machine, workload and application layers within cloud-native and agentic AI environments. 
+• Shared collaboration and testing environments are needed to align identity standards, security 
+practices, and interoperability for scalable agent ecosystems. 
+Session 3 (13:30–14:30) — Challenges on authorization and delegation in the 
+context of agentic AI (Part 2) 
+Panellists: 
+• Marcelo Yannuzzi — “Trustworthy Identity and Access Control for Agentic AI”  
+• Ward Duchamps — Thales’ authorization approach  
+• Frederick Kautz — “SAFE-MCP: Security Analysis Framework for Evaluation of Model Context Protocol” 
+Speaker-specific highlights: 
+• Marcelo Yannuzzi, Principal Engineer, Cisco, emphasized that identity is the foundation of trustworthy 
+agentic AI, while noting that today’s identity landscape remains fragmented and that organizations 
+increasingly want to manage agents in a manner similar to employees, with full lifecycle control. He 
+observed that existing enterprise identity providers and standards can be reused as an initial basis, but 
+that agent identities will need to combine multiple elements, such as credentials, workload identity and 
+provenance, and lead to the challenge of an “intent disconnect”, whereby user intent expressed in 
+natural language is not visible to authorization systems, making it difficult to ensure that agents access 
+only the resources aligned with the original request. In this context, he argued that current 
+authorization models, including OAuth-based scopes, are insufficient because they lack semantic 
+understanding of user intent and agent actions, creating risks such as over-permissioning and prompt 
+injection. As a possible way forward, he pointed to task- or transaction-based access control, combined 
+with semantic inspection and trust anchors, to help verify that agent actions remain consistent with the 
+user’s intended task. He concluded that future identity and access systems will need to combine 
+- 13 - 
+SG17-TD261/PLEN 
+deterministic policy controls with semantic reasoning to support safer delegated authorization for 
+multi-step, autonomous agent workflows. 
+• Ward Duchamps, Director of Strategy & Innovation, Thales, observed that current agentic systems 
+remain relatively limited, but argued that authorization models should be designed now for future 
+environments involving highly autonomous and long-running multi-agent workflows. He noted that 
+traditional authorization models such as OAuth are not well adapted to these scenarios, particularly 
+where there may be a significant delay between a user’s original intent and the eventual execution of 
+actions, or where multiple agents act after the initial consent was given. He further emphasized that 
+users often cannot predict in advance which resources an agent will need, while autonomous agents 
+may select new actions dynamically, making static consent and pre-defined scopes impractical. On that 
+basis, he proposed a shift towards intent-based delegation, or a form of digital power of attorney, in 
+which a user delegates intent to an agent, that intent is propagated across interactions of agent 
+swarms, and agents then request authorization dynamically when accessing resources. The model he 
+proposed includes four phases: user intent delegation, propagation across agents, authorization 
+request, and evaluation of whether actions align with original intent. 
+• Frederick Kautz, SAFE-MCP Maintainer, presented SAFE-MCP as an open-source effort intended to 
+strengthen the security and safety of autonomous AI systems interacting through APIs and tool 
+ecosystems. SAFE-MCP is a threat-modeling framework, modeled after MITRE ATT&CK, to catalogue 
+attack patterns including prompt injection, tool poisoning, credential leakage and shadow AI usage. He 
+noted that one of the central difficulties in this space is the limited visibility into agent intent and 
+context flow, which makes it harder for firewalls and other security controls to detect risks embedded in 
+AI-driven interactions. He further explained that SAFE-MCP aims to map identified risks to mitigations 
+and regulatory or compliance requirements, thereby supporting audit-ready evidence and integration 
+into DevSecOps processes. He also emphasized the importance of separating authentication from 
+authorization and discussed concerns about permission scoping and layered AI-specific security control 
+catalogues to support safer enterprise deployment of agentic systems.  
+Key findings: 
+• Current identity and authorization models are not well suited to autonomous agents, as they cannot 
+reliably capture or enforce user intent across multi-step and multi-agent workflows. 
+• An emerging shared direction is a shift towards intent-based identity and dynamic authorization, with 
+permissions evaluated during execution and access control adapting as agents act autonomously. 
+• Greater visibility into agent behaviour and context is needed, as hidden intent and opaque tool use can 
+create risks such as prompt injection, over-permissioning and credential leakage. 
+• New, AI-specific security frameworks and controls (e.g., inspired by MITRE ATT&CK) will be needed to 
+map threats, enforce policies and support safer enterprise-scale deployment of agentic AI. 
+Session 4 (14:30–15:45) — Challenges and opportunities to agentic AI trust 
+management and governance 
+This session discussed challenges and opportunities related to trust management and governance for Agentic 
+AI. It will contribute to preparing the planned workshop on "Global interoperability for trust management of 
+digital identity for humans and agents ", which will be dedicated to governance aspects of trust management. 
+Speakers (per programme webpage): 
+Moderator/opening: Kang Xin, Huawei Singapore Research Center 
+- 14 - 
+SG17-TD261/PLEN 
+• Jad El Cham — "Lessons learnt from IP registration" 
+• Chris Wendt — "Lessons learnt from certificate governance" 
+• Damian Glover — "Enterprise trust requirements for AI agents" 
+• Nic Williams — Infoblox  
+Speaker-specific highlights: 
+• Kang Xin, Chief Research Scientist, Trust and Security, Huawei Singapore Research Center, emphasized 
+that future communication networks involving autonomous AI agents will require trust models that go 
+beyond traditional deterministic security approaches. He noted that trust in such environments is 
+shaped by context, subjectivity, dynamics and transitivity, and that these characteristics affect how 
+agents cooperate and how trust propagates across systems. He further argued that Zero Trust alone is 
+not sufficient for agentic networks, given the limits of continuous verification in multi-agent and cross-
+domain settings, as well as concerns relating to performance, privacy and uncertainty in AI-driven 
+decisions. In this context, he presented a “multi-party trust” approach intended to extend Zero Trust 
+through cooperative trust evaluation, heterogeneous trust anchors, intelligent policy triggering and 
+cross-domain trust transfer to support scalable agent collaboration. 
+• Jad El Cham, Senior Public Policy Technical Advisor, Réseaux IP Européens Network Coordination 
+Centre (RIPE NCC), drew lessons from the Internet’s IP registration ecosystem for trust and governance 
+in AI and digital identity. He highlighted that the Internet functions through open standards, globally 
+unique identifiers and distributed regional registries that coordinate resource allocation without 
+centralized control. He also emphasized that governance in this ecosystem is built through bottom-up, 
+multi-stakeholder and consensus-based processes, which foster trust through transparency and 
+community participation rather than top-down mandates. He suggested that one important lesson for 
+AI governance is to separate core infrastructure coordination from higher-layer identity, policy and 
+application decisions, so that technical coordination is not conflated with use-case-specific governance 
+choices. 
+• Chris Wendt, Vice President of Systems Engineering, Somos, Inc., Co-chair, ATIS/SIP Forum NNI Task 
+Force, argued that communications fraud shows technology alone is insufficient without jurisdictional 
+accountability; his slides stress that certificates have “teeth” only if tied to enforceable governance and 
+revocation, and draw lessons for agentic AI: identity binding, explicit authorization, layered 
+accountability, and jurisdictional context.  
+He noted that voice and messaging networks have faced large-scale fraud for many years, and that AI is 
+likely to amplify impersonation risks across communications channels. He explained that the 
+STIR/SHAKEN framework addresses these challenges through digital signatures, certificates and PKI-
+based call authentication anchored in jurisdiction-level governance tied to country codes and telecom 
+regulation. He also underlined that this governance model relies on layered trust roles, including 
+governance authorities, policy administrators, certificate authorities and service providers, and pointed 
+to international coordination through ITU mechanisms as an example of how interoperable trust can be 
+supported while preserving local regulatory control.  
+• Damian Glover, Decentralized Identity Foundation, reported that most enterprise deployments of 
+agentic AI remain at an early stage and are currently concentrated in internal or SaaS-based 
+environments rather than cross-organizational agent ecosystems. He noted that, in sectors such as 
+insurance, current uses are largely limited to partial automation, while fully autonomous end-to-end 
+workflows remain constrained by legacy systems, fraud risks and the difficulty of establishing trust 
+across multiple organizations. He emphasized that the principal challenge for broader adoption is cross-
+- 15 - 
+SG17-TD261/PLEN 
+boundary trust, including shared identity, consent, authorization, auditability and liability across the 
+parties involved. Key capability gaps include policy-bound agent authorization, strong user–agent 
+binding, auditability, liability frameworks, and industry-specific schemas for exchanging structured 
+metadata between agents. He also observed that, although platforms may provide temporary support, 
+longer-term progress will depend on standards, particularly for delegation, decentralized identity, 
+verifiable credentials and structured metadata exchange between agents. 
+• Nic Williams, Senior Architect, Infoblox, emphasized that existing DNS governance already provides a 
+global, multi-stakeholder structure that operates at Internet scale, including the root server system, top-
+level domains and registrars, together with coordinated policy enforcement mechanisms such as 
+domain takedown processes. He noted that DNS security features, particularly DNSSEC, can 
+cryptographically bind domains to organizations and thereby provide a basis for verifiable digital 
+identity that could also be extended to AI agents. He further highlighted complementary mechanisms, 
+including domain control verification, DANE and certificate-based validation, as tools that can help 
+confirm that an agent is legitimately associated with a given organization and support more fine-
+grained trust decisions. He also pointed out that protective DNS and zero-trust DNS frameworks 
+already demonstrate scalable approaches to policy enforcement, reputation-based filtering and 
+distributed security governance. On that basis, he argued that the existing DNS ecosystem offers a 
+practical foundation for agent discovery, identity and policy control, and that extending these 
+established capabilities with an emphasis on interoperability may be more effective than creating 
+entirely new infrastructure for agentic AI (i.e. “core plumbing”).  
+Key findings: 
+• Trust in agentic AI systems depends on governance, jurisdictional accountability, and enforceability, not 
+technology alone. 
+• Lessons from certificate governance, identifier management, and enterprise trust reveal parallels 
+applicable to agents. 
+• Agentic AI requires new trust models that go beyond traditional security, combining decentralized 
+identity, multi-party trust evaluation, and cross-domain cooperation to handle autonomous, 
+probabilistic agent behaviour. 
+• Existing internet governance approaches (IP allocation, telecom certificates, DNS hierarchy) show that 
+scalable trust can be built using globally unique identifiers, layered authorities, and decentralized multi-
+stakeholder coordination. 
+• Identity and authentication mechanisms—such as certificates, cryptographic binding, and domain-
+based verification—are critical to prevent impersonation, fraud, and misuse as AI agents scale 
+communication and automation. 
+• large-scale adoption of full multi-agent ecosystems with cross-boundary trust will require clear 
+delegation, policy-aligned authorization, auditability, and accountability frameworks, and standards for 
+delegation, interoperability, and shared metadata. 
+Session 5 (16:15–16:45) — Where dots connect between identities for human and 
+AI agent? 
+In this session, moderators summarized the key findings from the two days of discussion and continued to 
+discuss with all participants areas where human identities interact with AI agents and identify next steps and 
+gaps that need to be addressed. 
+Highlights: 
+- 16 - 
+SG17-TD261/PLEN 
+• Future work should focus on non-human identities (NHIs), cross-domain trust, and linking identity-
+based authorization with network-level controls such as micro-segmentation, which are currently 
+disconnected in agentic systems. 
+• Identity is foundational, but trust domains, semantic scoping, and attestation must be developed in 
+parallel rather than sequentially to support scalable agent ecosystems. 
+• Human and agent identities are increasingly intertwined, especially through delegation, accountability, 
+and governance chains, making it difficult to distinguish actors and requiring a stronger, more robust 
+digital identity stack that includes authentication, authorization, and delegation. 
+• Coordination across standards bodies and communities (including IETF and SG17) is essential, 
+particularly between protocol development, discovery mechanisms, and identity frameworks. 
+• Discussion also pointed toward creating a Focus Group to capture broader expertise beyond ITU-T 
+membership and to maintain momentum on pre-standardization topics.  
+Outlook and closing remarks (16:45–17:00) 
+Mr Arnaud Taddei, Chair of ITU-T Study Group 17, concluded the workshop by describing it as an important 
+milestone in the emerging work on identities, trust and interactions involving both humans and AI agents. He 
+noted that the discussions showed broad convergence on the nature of the challenges, while also confirming 
+that the international community remains at an early stage in developing corresponding solutions. He 
+emphasized in particular that identity, trust and protocol layers must be developed together, that a robust 
+digital identity stack remains essential, and that coordination across standards bodies and technical 
+communities will be critical to avoid repeating earlier design shortcomings.  
+He also outlined next steps of SG17, to prepare the report this workshop and the establishment of a focus 
+group open to non-ITU members for pre-standardization work on terminology, principles and architectural 
+foundations. As near-term SG17 milestones and related activities, SG17 will hold working party discussions on 2 
+April 2026, X.509 Day event on 12 May 2026, SG17 plenary meeting including a 2nd workshop on trust and 
+digital identity for agentic AI in June 2026 and a 3rd workshop on trust evaluation and designing a trust 
+management control plane for agent ecosystems on 9 July 2026 during ITU’s AI for Good Global Summit 2026. 
+He noted that the outputs of this process are expected to inform broader standardization efforts, including 
+coordination with other technical communities. 
+In his concluding message, Mr Taddei stressed the need to maintain momentum and to begin substantive 
+contributions without delay, given the pace of developments in this field. He commended that this workshop 
+underlined the value of bringing together a diverse group of stakeholders from government, industry and 
+academia, and may prove to have been an important turning point in shaping future approaches to digital 
+identity and trust in an increasingly agent-driven world. 
+ 
