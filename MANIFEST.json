@@ -40,8 +40,13 @@
     },
     {
       "path": "action/no-empty-pass/README.md",
-      "sha256": "21130dffad277b141a7d30143fbb6782c9b0d93e70885d99db990511c312e476",
-      "bytes": 2877
+      "sha256": "90d71399d3dc5c03f84cfbdd72ef34732839d08da097c7098eeabc2fca5db4e0",
+      "bytes": 3931
+    },
+    {
+      "path": "action/no-empty-pass/RULES-CHANGELOG.md",
+      "sha256": "042127677f8ac06d9dcd1564a2f4e323a75562db4f1cbe20efe9379d1975b59a",
+      "bytes": 2222
     },
     {
       "path": "action/no-empty-pass/action.yml",

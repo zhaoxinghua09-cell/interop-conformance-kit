@@ -67,6 +67,28 @@ green on a broken check.
 
 `0` every required file present and substantive · `1` a finding · `2` usage/config error
 
+## What a blind test found (2026-12-12)
+
+A reviewer who had never seen these rules was asked to produce six evidence sets that look
+complete but are not, plus one that is genuinely complete.
+
+| Result | |
+|---|---|
+| deficient sets caught | **1 of 6** |
+| complete set wrongly rejected | 0 of 1 |
+
+The one it caught was the unfilled template. It missed: a document of promises with no run
+recorded, a claim with no denominator, headings with no body, borrowed conclusions with no
+traceable location, and a version/date mismatch.
+
+That is the honest shape of this gate: it checks whether evidence **exists and is not a
+placeholder**, not whether it is **true**. The first attempt to widen it (a stricter
+"headings without a body" rule) broke the self-test's own positive control and still missed
+its target, so it was reverted and the failure is recorded in `RULES-CHANGELOG.md`.
+
+If you need the semantic checks, this action is not the tool. It is the cheap first filter
+that stops an empty or templated evidence directory from being reported as green.
+
 ## Scope
 
 This does not judge whether evidence is *true*, only whether it is **present,
