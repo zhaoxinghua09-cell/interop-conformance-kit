@@ -10,8 +10,8 @@
   "files": [
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "0d17ca241c7487cd714a5b18a9869bb16df4d4493619de8c4cf4b3db74da2404",
-      "bytes": 2571
+      "sha256": "1aa54d9de61e28fe18856a31d53f5246b26b8d42af38be912240c81067c41cd3",
+      "bytes": 3045
     },
     {
       "path": ".tmp-r1/scitt/permit-scitt.cbor",
@@ -39,17 +39,17 @@
       "bytes": 1923
     },
     {
-      "path": "action/missing-evidence/README.md",
+      "path": "action/evidence-gate/README.md",
       "sha256": "39d1a1aba35c6165cd95ce5b498190645d30007c16a35442e2a0c233b631cf5b",
       "bytes": 2462
     },
     {
-      "path": "action/missing-evidence/action.yml",
+      "path": "action/evidence-gate/action.yml",
       "sha256": "6757753dea1ca81f5ea87a49524f4ffce189118783d683ebd28c46c91ef0fcc2",
       "bytes": 1283
     },
     {
-      "path": "action/missing-evidence/check.mjs",
+      "path": "action/evidence-gate/check.mjs",
       "sha256": "3c29f0cd0bdd889a9086360a00c84a031c8bcf04bcab32e397d421b5218cdcf5",
       "bytes": 6367
     },

@@ -54,6 +54,15 @@ jobs:
           pip install --target .tmp-py scitt-cose
           python tools/interop_bidirectional.py --deps .tmp-py
 
+      - name: Dogfood the evidence gate on this repository
+        # We ship an action that fails when evidence is missing. It would be the sort of thing a
+        # reader is right to distrust if the repository itself did not use it. The self-test runs
+        # inside the action first, so a broken negative control fails here rather than passing.
+        uses: ./action/evidence-gate
+        with:
+          dir: .
+          require: README.md,STATUS.md,RUNS.md,LICENSE
+
       - name: The published tree must not have been modified by the run
         run: |
           # Only TRACKED files count. The fetchers deliberately write .tmp-* directories; those are
