@@ -9,6 +9,11 @@
   "note": "sha256 of every file; no test vectors are vendored, they are fetched from their publishers",
   "files": [
     {
+      "path": ".github/workflows/verify.yml",
+      "sha256": "00092db87905bd1a645b78edc11e424d867245c726a3820e18c7fad8fbd16b1a",
+      "bytes": 2391
+    },
+    {
       "path": ".tmp-r1/scitt/permit-scitt.cbor",
       "sha256": "29d856741669b9fbf899b350c9bf6b378b457113c9d59bdd740a41f7c99cba89",
       "bytes": 457

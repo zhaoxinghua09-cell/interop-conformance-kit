@@ -1,0 +1,65 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the only third-party imports
+        run: pip install cbor2 cryptography
+
+      - name: Verify the shipped tree against MANIFEST.sha256
+        run: |
+          # A file cannot contain its own hash, so MANIFEST.sha256 covers every other file.
+          # `sha256sum -c` prints each path and its verdict; ANY mismatch fails the job.
+          sha256sum -c MANIFEST.sha256
+
+      - name: Fetch the SCITT/COSE vectors (publisher checksums verified)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/fetch_interop_vectors.py
+
+      - name: Fetch the four other vector sets (each pinned by commit)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/fetch_local_vectors.py
+
+      - name: Run every suite
+        run: |
+          # The summary line is the artifact of record: it must end with "0 failed", and it must
+          # name any suite it could not run. A silent pass is the failure mode this guards against.
+          python tools/compat_selfcheck.py | tee /tmp/suites.txt
+          grep -q "0 failed" /tmp/suites.txt
+          # 1 skipped is expected: the reverse-direction suite needs the publisher's own package,
+          # which is not vendored on purpose. Anything above that would mean a fetch was incomplete.
+          grep -qE "^1[0-9] suite\(s\): [0-9]+ pass, [0-9]+ pass-with-skips, [01] skipped, 0 failed$" /tmp/suites.txt
+
+      - name: Reverse direction - their own package verifies our receipts
+        run: |
+          pip install --target .tmp-py scitt-cose
+          python tools/interop_bidirectional.py --deps .tmp-py
+
+      - name: The published tree must not have been modified by the run
+        run: |
+          # Checks that write into the tree are the failure this project keeps fixing elsewhere;
+          # refuse any drift here rather than discover it later.
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --porcelain
+            echo "::error::a check modified the tree it was checking"
+            exit 1
+          fi
