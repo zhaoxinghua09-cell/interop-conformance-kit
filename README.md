@@ -1,5 +1,7 @@
 # Interop conformance kit
 
+[![verify](https://github.com/zhaoxinghua09-cell/interop-conformance-kit/actions/workflows/verify.yml/badge.svg)](https://github.com/zhaoxinghua09-cell/interop-conformance-kit/actions/workflows/verify.yml)
+
 A set of offline checks that compare this project's implementations against **published third-party
 test vectors** (W3C/IETF) and against **published ITU documents** (coverage mapping, not conformance).
 
