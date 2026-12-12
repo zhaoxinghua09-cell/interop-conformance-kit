@@ -1,4 +1,4 @@
-# missing-evidence-is-not-a-pass
+# no-empty-pass
 
 A GitHub Action (and a standalone script) that enforces one rule:
 
@@ -8,6 +8,14 @@ Most CI proves that the code it ran succeeded. Almost none of them notice when t
 thing that was supposed to be checked was **absent**. A suite with zero cases exits
 `0`. An empty evidence file passes every linter. A template with `TODO` in it renders
 fine. This action treats all three as failures.
+
+## Prior art, stated plainly
+
+`bounded-research/evidence-gate` (May 2026) describes itself as catching "green CI
+verdicts whose audit trail is missing, late, or unclear" - the same problem. It is a
+Python library for evidence bundles; this is a composite action with a narrower
+rule and one addition: it runs five controls on itself before judging anything,
+three of which must fail. Anyone choosing between them should read both.
 
 ## What it rejects
 

@@ -1,4 +1,4 @@
-name: Missing evidence is not a pass
+name: no-empty-pass
 description: Fails when a required evidence file is missing, empty, an unfilled template, or cites a commit other than the one under assessment.
 author: Xinghua Zhao (Steven Zhao)
 

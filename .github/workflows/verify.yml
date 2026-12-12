@@ -54,11 +54,11 @@ jobs:
           pip install --target .tmp-py scitt-cose
           python tools/interop_bidirectional.py --deps .tmp-py
 
-      - name: Dogfood the evidence gate on this repository
+      - name: Dogfood no-empty-pass on this repository
         # We ship an action that fails when evidence is missing. It would be the sort of thing a
         # reader is right to distrust if the repository itself did not use it. The self-test runs
         # inside the action first, so a broken negative control fails here rather than passing.
-        uses: ./action/evidence-gate
+        uses: ./action/no-empty-pass
         with:
           dir: .
           require: README.md,STATUS.md,RUNS.md,LICENSE
