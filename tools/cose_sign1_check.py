@@ -61,12 +61,13 @@ def b64u(s):
 def prot_for_sig(protected):
     """The bytes that go into Sig_structure for this protected bucket.
 
-    RFC 9052 §3: with no protected attributes the protected field is a zero-length bstr. The COSE
-    WG's own sign-pass-01, however, carries `h'A0'` (an empty CBOR map) in the envelope while its
-    reference ToBeSign_hex signs `h''` (a zero-length bstr). One of the two is wrong; a verifier
-    that only used the literal bytes would fail a vector the suite labels pass, so this treats an
-    empty-map protected bucket as the empty bstr it is supposed to be — and the disagreement is
-    recorded in reports/cose-sign1-vectors-20261211.md rather than silently smoothed away.
+    RFC 9052 §3 says a sender SHOULD use a zero-length bstr when there are no protected attributes,
+    and that recipients MUST accept both encodings. So `h'A0'` (an empty CBOR map) in the envelope is
+    non-preferred but legal, and treating it as the empty bstr is what the RFC asks a receiver to do.
+    The COSE WG's sign-pass-01 carries `h'A0'` in the envelope while its reference ToBeSign_hex signs
+    `h''`; an earlier version of this docstring called that "one of the two is wrong", which
+    overstated it — the RFC explicitly permits the pair, which is why the normalisation below is
+    correct behaviour rather than a workaround. An independent reviewer caught that wording.
     """
     if protected in (b"", b"\xa0"):
         return b""

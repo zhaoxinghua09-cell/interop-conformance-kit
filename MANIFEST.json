@@ -145,8 +145,8 @@
     },
     {
       "path": "tools/cose_sign1_check.py",
-      "sha256": "24fce040a77d3ddae48dd4589d1d8935cf1df36d88c63722a91b62e20834b083",
-      "bytes": 10379
+      "sha256": "8bf6083b8222a16b674b70b33d174be4ea35733571edb60746e9c22fbaf9998c",
+      "bytes": 10490
     },
     {
       "path": "tools/ecosystem-metrics.py",
