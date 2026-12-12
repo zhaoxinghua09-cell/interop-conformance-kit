@@ -40,8 +40,8 @@
     },
     {
       "path": "action/no-empty-pass/README.md",
-      "sha256": "90d71399d3dc5c03f84cfbdd72ef34732839d08da097c7098eeabc2fca5db4e0",
-      "bytes": 3931
+      "sha256": "ec3f4b37d4cb8b3997866448643fc8fb5e7d3013ffaea880f03b65ce34f46dbb",
+      "bytes": 5163
     },
     {
       "path": "action/no-empty-pass/RULES-CHANGELOG.md",

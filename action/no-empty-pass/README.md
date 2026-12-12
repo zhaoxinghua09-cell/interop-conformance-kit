@@ -17,6 +17,45 @@ Python library for evidence bundles; this is a composite action with a narrower
 rule and one addition: it runs five controls on itself before judging anything,
 three of which must fail. Anyone choosing between them should read both.
 
+## Blast radius, measured from the source
+
+A consumer's real question is "if this is wrong, what happens to me?". Here is the answer,
+counted from `check.mjs` rather than asserted in prose:
+
+| | |
+|---|---|
+| files | 4 (action.yml, check.mjs, README.md, RULES-CHANGELOG.md) |
+| lines of code | 132 |
+| dependencies | none - only `node:fs` and `node:path` |
+| network calls | none |
+| child processes | none |
+| writes | one temporary directory, created by `--selftest` and removed before exit |
+| reads | the directory you pass, read-only |
+| worst case | your build goes red |
+| removal | delete the step |
+
+It cannot reach the network, cannot start a process, and does not modify your tree.
+
+## Run the self-test before you install it
+
+Two seconds, five controls, three of which must fail:
+
+```bash
+node check.mjs --selftest
+```
+
+```
+  ok   N1 missing file - findings: 1
+  ok   N2 empty file - findings: 1
+  ok   N3 placeholder - findings: 1
+  ok   N4 real evidence - clean
+  ok   N5 stale commit - findings: 1
+5 negative/positive control(s), 0 not as required
+```
+
+You should watch it fail on three of those before deciding to trust it on anything of yours.
+An action that only knows how to say "clean" is worse than no action.
+
 ## What it rejects
 
 | Failure | Why it matters |
