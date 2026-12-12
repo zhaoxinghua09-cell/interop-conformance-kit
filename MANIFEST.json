@@ -25,8 +25,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "769f7c8729a35357d6d1527e6695c53bd88cb1bfc753a9a2d0244f56456b853d",
-      "bytes": 4996
+      "sha256": "df9395aea3584444ff9690af1c55f632d989842173bd0560db47679e9b30cfb9",
+      "bytes": 5086
     },
     {
       "path": "examples/attenuation/child-broadened.json",
@@ -92,6 +92,11 @@
       "path": "reports/itu-first-test-20261212.md",
       "sha256": "ab093eaf2ad265cd06e93fd9bca9e8f74467e3fa749531bb3a8597255e01369d",
       "bytes": 8505
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "15a95b07377a95ba36fdd27762eec5ab3b1533e4fa36c356bc4709a9a3c68f14",
+      "bytes": 150
     },
     {
       "path": "tools/authority_compare.py",

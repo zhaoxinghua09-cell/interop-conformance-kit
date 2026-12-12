@@ -1,5 +1,7 @@
 # Interop conformance kit
 
+Quick start: `pip install -r requirements.txt`, then `python tools/compat_selfcheck.py`.
+
 Apache-2.0. Xinghua Zhao (Steven Zhao), working in a personal capacity; nothing here
 represents, or has been endorsed by, any organisation.
 
