@@ -73,3 +73,27 @@ jobs:
             echo "::error::a check modified a tracked file it was checking"
             exit 1
           fi
+
+  # The dogfood job above uses ./action/... - a relative path that only works inside this
+  # repository. An outsider writes owner/repo/action/...@ref. Those are different resolution
+  # paths, so the one an outsider would actually use has to be exercised here or it is untested.
+  consumer-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the action the way an outsider would
+        uses: zhaoxinghua09-cell/interop-conformance-kit/action/no-empty-pass@v1
+        with:
+          dir: .
+          require: README.md,STATUS.md,RUNS.md
+
+      - name: It must also fail on an empty directory
+        run: |
+          mkdir -p /tmp/empty-evidence
+          if node action/no-empty-pass/check.mjs --dir /tmp/empty-evidence --require missing.md; then
+            echo "::error::the gate passed on an empty directory"
+            exit 1
+          fi
+          echo "gate correctly failed on an empty directory"
