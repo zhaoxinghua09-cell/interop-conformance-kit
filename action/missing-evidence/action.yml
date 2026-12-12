@@ -1,0 +1,33 @@
+name: Missing evidence is not a pass
+description: Fails when a required evidence file is missing, empty, an unfilled template, or cites a commit other than the one under assessment.
+author: Xinghua Zhao (Steven Zhao)
+
+inputs:
+  dir:
+    description: Directory that holds the evidence files.
+    required: false
+    default: .
+  require:
+    description: Comma-separated list of evidence files that must exist and be substantive.
+    required: true
+  commit:
+    description: The 40-character commit being assessed. Any other commit cited in evidence fails the check.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Run the check
+      shell: bash
+      env:
+        INPUT_DIR: ${{ inputs.dir }}
+        INPUT_REQUIRE: ${{ inputs.require }}
+        INPUT_COMMIT: ${{ inputs.commit }}
+      run: |
+        # The checker has no dependencies. The self-test runs first: if the negative controls
+        # stop failing, the check itself is broken and must not be trusted to judge anything.
+        node "${{ github.action_path }}/check.mjs" --selftest
+        args=(--dir "$INPUT_DIR" --require "$INPUT_REQUIRE")
+        if [ -n "$INPUT_COMMIT" ]; then args+=(--commit "$INPUT_COMMIT"); fi
+        node "${{ github.action_path }}/check.mjs" "${args[@]}"
