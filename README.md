@@ -1,12 +1,11 @@
 # Interop conformance kit
 
-CI runs on every push: open the **Actions** tab of
-[this repository](https://github.com/zhaoxinghua09-cell/interop-conformance-kit) and pick `verify`.
+CI runs on every push: open the **Actions** tab of this repository and pick `verify`.
 
-The link points at the repository rather than at the workflow or a badge image, because only
-this URL returned HTTP 200 from the machine that builds the kit; the `/actions` pages and the
-badge SVG returned connection resets or timeouts on repeated attempts. A link that we cannot
-verify is a link we do not put in a document.
+There is no badge image and no link here. A self-link in a README adds nothing a reader needs,
+and the badge SVG and `/actions` pages could not be fetched reliably from the machine that builds
+the kit - connection resets and timeouts on repeated attempts. A document should not contain a
+link its author cannot check every time.
 
 A set of offline checks that compare this project's implementations against **published third-party
 test vectors** (W3C/IETF) and against **published ITU documents** (coverage mapping, not conformance).
