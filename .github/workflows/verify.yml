@@ -49,6 +49,14 @@ jobs:
           # which is not vendored on purpose. Anything above that would mean a fetch was incomplete.
           grep -qE "^1[0-9] suite\(s\): [0-9]+ pass, [0-9]+ pass-with-skips, [0-9]+ blocked, [0-9]+ inconclusive, 0 failed$" /tmp/suites.txt
 
+      - name: Fixed example set (four outcomes, provenance required)
+        run: |
+          # The set is published as bytes + expected verdict + digests. If a case loses its
+          # provenance block (reproduced vs supplied) the checker must go red - otherwise the
+          # artifact could quietly claim a comparison it never ran.
+          python EXAMPLES/fixed-examples/check_fixed.py
+          python EXAMPLES/fixed-examples/gen_expected.py --tamper C1-allow
+
       - name: Publish the machine-readable result
         uses: actions/upload-artifact@v4
         with:
