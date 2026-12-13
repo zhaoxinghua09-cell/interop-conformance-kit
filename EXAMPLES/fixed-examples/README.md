@@ -79,3 +79,28 @@ implementation. `--refresh --all` recomputes every existing case; `--tamper <cas
 
 Case discovery is by directory: any folder holding `payload.json` **and** `case.json` is run. A fixed set that
 only its maintainer can extend is not a fixed set.
+
+## What is reproduced, and what is taken as input
+
+This distinction was raised by Laurent Lemonnier after he reproduced all four cases at `92a2f63`: *"can a
+reader tell which comparisons it reproduced and which results it took as inputs?"*
+
+The honest answer is **not from the output alone**, so every `case.json` now carries it explicitly:
+
+```json
+"provenance": {
+  "reproduced_by_checker": ["payload_sha256 (recomputed from payload.json bytes)"],
+  "supplied_as_input": ["rule.salt_supplied", "rule.salt_held", "rule.digest_match",
+                        "rule.report_age_h", "rule.freshness_h"]
+}
+```
+
+`check_fixed.py` recomputes the payload digest and then **replays the rule**. `rule.digest_match` is a
+**declared** input, not a derived one: this set demonstrates the *decision order*, not a full address
+recomputation. Flipping `digest_match` to `true` on `C2-refuse` makes `judge()` return ALLOW, and the checker
+then reports a disagreement with the expected REFUSE — which is exactly what a policy replayer should do, and
+exactly why the field has to be visible.
+
+A set that only showed "PASS" could not be audited on this point. If you want a case whose comparison is
+**recomputed** rather than supplied, derive the digest from `payload + salt` inside the checker — that is a
+different, heavier contract, and it is not what the four cases here claim.

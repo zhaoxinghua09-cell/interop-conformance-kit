@@ -21,5 +21,18 @@
   "that the judged values are correct in any wider sense",
   "any endorsement by a third party",
   "any statement about payloads outside this directory"
- ]
+ ],
+ "provenance": {
+  "reproduced_by_checker": [
+   "payload_sha256 (recomputed from payload.json bytes)"
+  ],
+  "supplied_as_input": [
+   "rule.salt_supplied",
+   "rule.salt_held",
+   "rule.digest_match",
+   "rule.report_age_h",
+   "rule.freshness_h"
+  ],
+  "note": "The checker recomputes the payload digest and then REPLAYS the rule. digest_match is a declared input here, not a derived one: this set demonstrates the decision order, not a full address recomputation. A reader must be able to see which comparisons reproduced and which were taken as inputs - see README."
+ }
 }
