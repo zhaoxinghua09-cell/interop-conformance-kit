@@ -3,7 +3,7 @@
 """One command that runs every external-conformance suite we have data for.
 
 The point is to stop claiming compatibility in prose. Each row either runs and reports a number,
-or says SKIPPED and why. A skipped row is never counted as a pass — the same discipline the rest
+or says why it could not be judged. No non-judged row is ever counted as a pass — the same discipline the rest
 of this workspace uses, applied to our own claims about standards compatibility.
 
     python tools/compat_selfcheck.py [--data <dir containing .tmp-jcs/.tmp-vc/.tmp-keel>]
@@ -47,11 +47,15 @@ def main():
         The audit on 2026-12-11 caught this: `PASS if rc == 0` meant a suite which skipped half
         its files - or all of them - still printed PASS, and the summary line then said
         "0 skipped" while eleven official vectors had in fact been skipped. So the state is
-        derived from the output, not from the exit code alone:
-          FAIL      non-zero exit
-          SKIPPED   exit 0 but nothing was actually checked
-          PASS*     exit 0, some checks passed, some were skipped (the note carries the split)
-          PASS      exit 0 and every enumerated item was checked
+        derived from the output, not from the exit code alone. The state vocabulary is a closed
+        set and each name carries exactly one axis (the same rule APS states for verdicts):
+          FAIL          non-zero exit
+          BLOCKED       a prerequisite is missing (no data, no dependency) - says nothing about the spec
+          INCONCLUSIVE  the input is present but nothing in it can be judged (no ok line, no count)
+          PASS*         exit 0, some checks passed, some were skipped (the note carries the split)
+          PASS          exit 0 and every enumerated item was checked
+        "skipped" used to carry both BLOCKED and INCONCLUSIVE at once; a reader could not tell
+        "we lack the data" from "the published text does not decide this".
         """
         rc, out = run(cmd)
         lines = [l.strip() for l in out.splitlines() if l.strip()]
@@ -86,10 +90,9 @@ def main():
         if rc != 0:
             state = "FAIL"
         elif produced_nothing:
-            state = "SKIPPED"
-            note_zero = "no ok line and no skip line: nothing was checked"
+            state = "INCONCLUSIVE"
         elif checked == 0 and skipped > 0:
-            state = "SKIPPED"
+            state = "BLOCKED"
         elif skipped > 0:
             state = "PASS*"
         else:
@@ -105,27 +108,27 @@ def main():
         suite("RFC 8785 JCS", [PY, os.path.join(HERE, "jcs_conformance.py"),
                                os.path.join(D, ".tmp-jcs")], "")
     else:
-        rows.append(("RFC 8785 JCS", "SKIPPED", "no .tmp-jcs/input: fetch the official vectors"))
+        rows.append(("RFC 8785 JCS", "BLOCKED", "no .tmp-jcs/input: fetch the official vectors"))
 
     vc = os.path.join(D, ".tmp-vc", "input")
     if os.path.isdir(vc):
         suite("W3C VC 2.0 syntax", [PY, os.path.join(HERE, "vc2_lite_check.py"), vc], "")
     else:
-        rows.append(("W3C VC 2.0 syntax", "SKIPPED", "no .tmp-vc/input: fetch the suite vectors"))
+        rows.append(("W3C VC 2.0 syntax", "BLOCKED", "no .tmp-vc/input: fetch the suite vectors"))
 
     env = os.path.join(D, ".tmp-r1", "scitt", "permit-scitt.cbor")
     if os.path.exists(env):
         suite("SCITT CDDL", [PY, os.path.join(HERE, "cddl_check.py"), "--envelope", env], "")
     else:
-        rows.append(("SCITT CDDL", "SKIPPED", "no signed envelope at .tmp-r1/scitt/permit-scitt.cbor"))
+        rows.append(("SCITT CDDL", "BLOCKED", "no signed envelope at .tmp-r1/scitt/permit-scitt.cbor"))
 
     cose = os.path.join(D, ".tmp-cose")
     if os.path.isdir(cose):
         suite("COSE sign1 vectors", [PY, os.path.join(HERE, "cose_sign1_check.py"), cose], "")
         suite("COSE EdDSA family", [PY, os.path.join(HERE, "cose_eddsa_check.py"), cose], "")
     else:
-        rows.append(("COSE sign1 vectors", "SKIPPED", "no .tmp-cose: fetch cose-wg/Examples vectors"))
-        rows.append(("COSE EdDSA family", "SKIPPED", "no .tmp-cose: fetch cose-wg/Examples vectors"))
+        rows.append(("COSE sign1 vectors", "BLOCKED", "no .tmp-cose: fetch cose-wg/Examples vectors"))
+        rows.append(("COSE EdDSA family", "BLOCKED", "no .tmp-cose: fetch cose-wg/Examples vectors"))
 
     # In-repo suite: needs no downloaded data, so it always runs.
     suite("Merkle receipts", [PY, os.path.join(HERE, "merkle_receipt.py"), "--selftest"], "")
@@ -139,40 +142,40 @@ def main():
     if interop:
         suite("Third-party interop", [PY, os.path.join(HERE, "interop_scitt_cose.py"), interop], "")
     else:
-        rows.append(("Third-party interop", "SKIPPED", "no .tmp-scittcose/v1 vectors"))
+        rows.append(("Third-party interop", "BLOCKED", "no .tmp-scittcose/v1 vectors"))
 
     rv1 = os.path.join(D, ".tmp-interop-receipt")
     if os.path.isdir(rv1):
         suite("Receipt-v1 vectors", [PY, os.path.join(HERE, "interop_receipt_v1.py"),
                                      rv1, "--strict-detached"], "")
     else:
-        rows.append(("Receipt-v1 vectors", "SKIPPED", "no .tmp-interop-receipt vectors"))
+        rows.append(("Receipt-v1 vectors", "BLOCKED", "no .tmp-interop-receipt vectors"))
 
     enc = os.path.join(D, ".tmp-interop-encoding", "cases.json")
     if os.path.exists(enc):
         suite("CBOR encoding", [PY, os.path.join(HERE, "cbor_preferred.py"), "--cases", enc], "")
     else:
-        rows.append(("CBOR encoding", "SKIPPED", "no .tmp-interop-encoding/cases.json"))
+        rows.append(("CBOR encoding", "BLOCKED", "no .tmp-interop-encoding/cases.json"))
 
     cll = os.path.join(D, ".tmp-interop-cll", "receipt-vectors.json")
     if os.path.exists(cll):
         suite("CLL receipt vectors", [PY, os.path.join(HERE, "interop_cll_receipt.py"), cll], "")
     else:
-        rows.append(("CLL receipt vectors", "SKIPPED", "no .tmp-interop-cll/receipt-vectors.json"))
+        rows.append(("CLL receipt vectors", "BLOCKED", "no .tmp-interop-cll/receipt-vectors.json"))
 
     deps = os.path.join(D, ".tmp-py")
     if os.path.isdir(deps):
         suite("Their verifier on ours", [PY, os.path.join(HERE, "interop_bidirectional.py"),
                                          "--deps", deps], "")
     else:
-        rows.append(("Their verifier on ours", "SKIPPED", "scitt-cose not installed at .tmp-py"))
+        rows.append(("Their verifier on ours", "BLOCKED", "scitt-cose not installed at .tmp-py"))
 
     allow = os.path.join(D, ".tmp-keel", "files", "examples__permit-allow.json")
     if os.path.exists(allow):
         suite("Permit §2 fields", [PY, os.path.join(HERE, "permit_lite_check.py"),
                                    "--permit", allow], "")
     else:
-        rows.append(("Permit §2 fields", "SKIPPED", "no keel-permit examples downloaded"))
+        rows.append(("Permit §2 fields", "BLOCKED", "no keel-permit examples downloaded"))
 
     width = max(len(r[0]) for r in rows)
     print("=" * 78)
@@ -180,11 +183,14 @@ def main():
         print("%-*s  %-8s %s" % (width, name, state, note[:60]))
     print("=" * 78)
     bad = sum(1 for _, s, _ in rows if s == "FAIL")
-    skipped = sum(1 for _, s, _ in rows if s == "SKIPPED")
+    blocked = sum(1 for _, s, _ in rows if s == "BLOCKED")
+    inconclusive = sum(1 for _, s, _ in rows if s == "INCONCLUSIVE")
     partial = sum(1 for _, s, _ in rows if s == "PASS*")
-    print("%d suite(s): %d pass, %d pass-with-skips, %d skipped, %d failed"
-          % (len(rows), len(rows) - skipped - partial - bad, partial, skipped, bad))
-    print("(PASS* means the suite exited 0 while some of its items were skipped - read the note)")
+    passed = len(rows) - blocked - inconclusive - partial - bad
+    print("%d suite(s): %d pass, %d pass-with-skips, %d blocked, %d inconclusive, %d failed"
+          % (len(rows), passed, partial, blocked, inconclusive, bad))
+    print("(BLOCKED = a prerequisite is missing; INCONCLUSIVE = input present, nothing judgeable;"
+          " neither is a pass. PASS* = some items skipped - read the note)")
     return 1 if bad else 0
 
 

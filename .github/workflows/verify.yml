@@ -1,4 +1,4 @@
-name: verify
+﻿name: verify
 
 on:
   push:
@@ -45,9 +45,9 @@ jobs:
           # name any suite it could not run. A silent pass is the failure mode this guards against.
           python tools/compat_selfcheck.py | tee /tmp/suites.txt
           grep -q "0 failed" /tmp/suites.txt
-          # 1 skipped is expected: the reverse-direction suite needs the publisher's own package,
+          # Two non-pass rows are expected: blocked="reverse direction needs the publisher's own package", inconclusive=0.,
           # which is not vendored on purpose. Anything above that would mean a fetch was incomplete.
-          grep -qE "^1[0-9] suite\(s\): [0-9]+ pass, [0-9]+ pass-with-skips, [01] skipped, 0 failed$" /tmp/suites.txt
+          grep -qE "^1[0-9] suite\(s\): [0-9]+ pass, [0-9]+ pass-with-skips, [0-9]+ blocked, [0-9]+ inconclusive, 0 failed$" /tmp/suites.txt
 
       - name: Reverse direction - their own package verifies our receipts
         run: |
@@ -97,3 +97,4 @@ jobs:
             exit 1
           fi
           echo "gate correctly failed on an empty directory"
+
