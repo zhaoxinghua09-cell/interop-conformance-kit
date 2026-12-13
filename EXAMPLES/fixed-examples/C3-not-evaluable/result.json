@@ -1,0 +1,8 @@
+{
+ "case": "C3-not-evaluable",
+ "payload_sha256": "463ece61aaaf612578316df044b2777c98e7a6f682d8dbc973be9c6c41a68ee5",
+ "expected_verdict": "NOT EVALUABLE",
+ "judged_verdict": "NOT EVALUABLE",
+ "agrees": true,
+ "verdict_sha256": "de54c27d2e632fbd96c0127ce5f0362ae7ef03abc95a721edb8bcf80083e2fc0"
+}
