@@ -2,6 +2,9 @@
 
 Quick start: `pip install -r requirements.txt`, then `python tools/compat_selfcheck.py`.
 
+Judging **someone else's** corpus (what to run, what the numbers do not mean):
+`reports/JUDGE-THIRD-PARTY-CORPUS-20261213.md`.
+
 Want to be the first outside run? Bring your own verifier and one command produces the record:
 
 ```bash
