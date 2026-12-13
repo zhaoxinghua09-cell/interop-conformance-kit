@@ -264,6 +264,11 @@
       "bytes": 14165
     },
     {
+      "path": "tools/third_party_harness.py",
+      "sha256": "e19b86e1653a0e8e62b54d6e3262a61168c1fbc67b8817f93fb7a6a3ba558d1b",
+      "bytes": 6282
+    },
+    {
       "path": "tools/trust_passport.py",
       "sha256": "aac11b21bcd12c44c86eb7491a27a3d936001a7db0e999aa8eb28a575b136dcc",
       "bytes": 8278
