@@ -1,0 +1,25 @@
+{
+ "schema": "fixed-example/1",
+ "case": "C2-refuse",
+ "payload_sha256": "4a7758916476ca1545b0df5cc6ed263b88ea89fd4685d05f556e3ff809c6d277",
+ "rule": {
+  "salt_supplied": true,
+  "salt_held": true,
+  "digest_match": false,
+  "report_age_h": 2,
+  "freshness_h": 168
+ },
+ "expected_verdict": "REFUSE",
+ "why": "a salt was supplied and the digest does not reproduce - a proven mismatch",
+ "resolution_order": [
+  "REFUSE",
+  "NOT EVALUABLE",
+  "STALE",
+  "ALLOW"
+ ],
+ "not_claimed": [
+  "that the judged values are correct in any wider sense",
+  "any endorsement by a third party",
+  "any statement about payloads outside this directory"
+ ]
+}
