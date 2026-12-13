@@ -170,8 +170,8 @@
     },
     {
       "path": "tools/checkpoint.py",
-      "sha256": "2b8e254fb593998342ea6a54a4996fd052688ee313889e31194acf803a5737d2",
-      "bytes": 8614
+      "sha256": "d0586abe2b0b5c8d164016a9d370bb1063e215a8f27a8ddac1c8e09d7ec16fd6",
+      "bytes": 9312
     },
     {
       "path": "tools/compat_selfcheck.py",
@@ -220,8 +220,8 @@
     },
     {
       "path": "tools/forcing_ratchet.py",
-      "sha256": "a440140222bcf32be50b4a5e52b06d032922ae8b39584fcfbbe6b059a1eff96e",
-      "bytes": 3187
+      "sha256": "f214df4159fbe89550272ea427a6b7ffe2b5e76a8717291f136b08e7547fac28",
+      "bytes": 3464
     },
     {
       "path": "tools/independence_ledger.py",

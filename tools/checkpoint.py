@@ -149,6 +149,19 @@ def selftest():
     cp = cosign(cp, "w1", w1)
 
     ok = True
+    # Cross-implementation guard: witness.py implements the signed statement independently (it is
+    # written to be used by an outsider and does not import this module). If the two ever disagree
+    # about the bytes, every cosignature becomes unverifiable for the other side - and nothing else
+    # here would notice, because each side only checks itself.
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import witness
+    agree = witness.statement(7, root.hex()) == statement(7, root)
+    print("  %s witness.py and checkpoint.py sign the same statement bytes"
+          % ("ok  " if agree else "FAIL"))
+    ok &= agree
+
     res, notes = verify_checkpoint(cp, pubs, threshold=2)
     print("  %s 2-of-log+w1 verifies at threshold 2" % ("ok  " if res else "FAIL"))
     ok &= res

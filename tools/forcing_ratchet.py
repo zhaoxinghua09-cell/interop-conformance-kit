@@ -37,12 +37,17 @@ MUTATIONS = [
     ("blocked-counted-as-pass", "third_party_harness.py",
      'return {"vector": vector, "verdict": "BLOCKED", "exit": p.returncode,',
      'return {"vector": vector, "verdict": "INCONCLUSIVE", "exit": p.returncode,'),
+    ("checkpoint-statement-prefix-drift", "checkpoint.py",
+     'return b"xlgd-checkpoint-v1\\x00"',
+     'return b"xlgd-checkpoint-v2\\x00"'),
 ]
 
 
 def run_selftest(path) -> int:
+    env = dict(os.environ)
+    env["PYTHONPATH"] = HERE + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
     p = subprocess.run([sys.executable, path, "--selftest"], capture_output=True, text=True,
-                       encoding="utf-8", errors="replace")
+                       encoding="utf-8", errors="replace", env=env)
     return p.returncode
 
 
