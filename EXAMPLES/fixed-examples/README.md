@@ -63,3 +63,19 @@ third party endorses them. Each `case.json` carries the same `not_claimed` list.
 2. write `<case>/case.json` with `payload_sha256`, `rule`, `expected_verdict`, `why`;
 3. add the case name to `CASES` in `check_fixed.py`;
 4. run `--record`, then `python check_fixed.py` and require exit 0.
+
+## Adding a case without reading the code
+
+```bash
+python gen_expected.py --case C5-<name> --payload <file> \
+    --salt-supplied --salt-held --digest-match --age 2 --freshness 168
+python check_fixed.py        # the new case is discovered automatically
+```
+
+`gen_expected.py` writes `payload.json` + `case.json` (digest, rule, expected verdict) using the **same
+`judge()` the checker uses**, so a contributor cannot hand-write an expectation that disagrees with the
+implementation. `--refresh --all` recomputes every existing case; `--tamper <case>` is the negative control
+(flip the last byte, expect a digest mismatch).
+
+Case discovery is by directory: any folder holding `payload.json` **and** `case.json` is run. A fixed set that
+only its maintainer can extend is not a fixed set.

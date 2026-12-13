@@ -20,7 +20,22 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-CASES = ("C1-allow", "C2-refuse", "C3-not-evaluable", "C4-stale")
+def _discover():
+    """A case is any directory holding both payload.json and case.json.
+
+    Discovery is deliberate: a set that only a maintainer can extend is not a fixed set a
+    stranger can add to (see gen_expected.py).
+    """
+    out = []
+    for name in sorted(os.listdir(HERE)):
+        d = os.path.join(HERE, name)
+        if os.path.isdir(d) and os.path.exists(os.path.join(d, "payload.json")) \
+                and os.path.exists(os.path.join(d, "case.json")):
+            out.append(name)
+    return tuple(out)
+
+
+CASES = _discover()
 
 
 def sha256_bytes(b):
