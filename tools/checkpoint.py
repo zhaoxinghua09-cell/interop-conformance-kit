@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
@@ -94,6 +95,50 @@ def verify_checkpoint(cp, pubs, threshold=None, required_kids=None):
     return (not errs), errs + (["valid signers: %s" % good] if good else [])
 
 
+def cmd_build(a):
+    """Write the checkpoint (and an inclusion bundle) an outside witness can consume.
+
+    Without this, checkpoint.py was selftest-only: witness.py takes files, and no command produced
+    them, so the four-step witness flow could not be run end to end.
+    """
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    from merkle_receipt import Log
+
+    with open(a.leaves, encoding="utf-8") as fh:
+        leaves = [bytes.fromhex(l.strip()) for l in fh if l.strip()]
+    if not leaves:
+        print("no leaves in %s" % a.leaves)
+        return 2
+    log = Log()
+    for data in leaves:
+        log.append(data)
+    root = log.root()
+    priv = Ed25519PrivateKey.from_private_bytes(open(a.key, "rb").read())
+    cp = sign_checkpoint(len(leaves), root, [(a.kid, priv)])
+    with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(cp, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    if a.bundle:
+        idxs = [int(x) for x in a.indices.split(",") if x.strip()]
+        entries = []
+        for i in idxs:
+            if not (0 <= i < len(leaves)):
+                print("index %d outside 0..%d" % (i, len(leaves) - 1))
+                return 2
+            entries.append({"leaf_hex": leaves[i].hex(), "leaf_index": i,
+                            "proof": [p.hex() for p in log.inclusion_proof(i)]})
+        with open(a.bundle, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({"v": 1, "tree_size": len(leaves), "root": root.hex(),
+                       "entries": entries}, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+    print("wrote %s (size=%d root=%s)" % (a.out, len(leaves), root.hex()[:16]))
+    if a.bundle:
+        print("wrote %s (%d entr(ies))" % (a.bundle, len(idxs)))
+    return 0
+
+
 def selftest():
     log_priv = Ed25519PrivateKey.generate()
     w1, w2 = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
@@ -146,10 +191,22 @@ def selftest():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
+    sub = ap.add_subparsers(dest="cmd")
+    b = sub.add_parser("build")
+    b.add_argument("--leaves", required=True, help="file with one hex leaf per line")
+    b.add_argument("--key", required=True, help="raw Ed25519 private key file")
+    b.add_argument("--kid", default="log")
+    b.add_argument("--out", required=True, help="checkpoint JSON to write")
+    b.add_argument("--bundle", help="also write an inclusion bundle for witness.py verify")
+    b.add_argument("--indices", default="0", help="comma-separated leaf indices for the bundle")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
+    if a.cmd == "build":
+        return cmd_build(a)
     print("usage: checkpoint.py --selftest")
+    print("       checkpoint.py build --leaves leaves.txt --key log.key --out cp.json "
+          "[--bundle bundle.json --indices 0,2]")
     return 2
 
 

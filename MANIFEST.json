@@ -170,8 +170,8 @@
     },
     {
       "path": "tools/checkpoint.py",
-      "sha256": "47cc73d737d2fc3b502fb9294253e57642e8c43a820b65fe30a012184e0ea578",
-      "bytes": 6017
+      "sha256": "2b8e254fb593998342ea6a54a4996fd052688ee313889e31194acf803a5737d2",
+      "bytes": 8614
     },
     {
       "path": "tools/compat_selfcheck.py",
