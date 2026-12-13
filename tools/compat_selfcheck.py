@@ -36,6 +36,8 @@ def run(cmd):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=ROOT)
+    ap.add_argument("--json", dest="json_out",
+                    help="also write the rows and summary as JSON (machine-readable artifact)")
     a = ap.parse_args()
     D = a.data
 
@@ -191,6 +193,15 @@ def main():
           % (len(rows), passed, partial, blocked, inconclusive, bad))
     print("(BLOCKED = a prerequisite is missing; INCONCLUSIVE = input present, nothing judgeable;"
           " neither is a pass. PASS* = some items skipped - read the note)")
+    if a.json_out:
+        import json as _json
+        with open(a.json_out, "w", encoding="utf-8", newline="\n") as fh:
+            _json.dump({"rows": [{"suite": n, "state": s, "note": note} for n, s, note in rows],
+                        "summary": {"total": len(rows), "pass": passed, "pass_with_skips": partial,
+                                    "blocked": blocked, "inconclusive": inconclusive,
+                                    "failed": bad}},
+                       fh, ensure_ascii=False, indent=2, sort_keys=True)
+            fh.write("\n")
     return 1 if bad else 0
 
 

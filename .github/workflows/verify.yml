@@ -43,11 +43,18 @@ jobs:
         run: |
           # The summary line is the artifact of record: it must end with "0 failed", and it must
           # name any suite it could not run. A silent pass is the failure mode this guards against.
-          python tools/compat_selfcheck.py | tee /tmp/suites.txt
+          python tools/compat_selfcheck.py --json /tmp/suites.json | tee /tmp/suites.txt
           grep -q "0 failed" /tmp/suites.txt
           # Two non-pass rows are expected: blocked="reverse direction needs the publisher's own package", inconclusive=0.,
           # which is not vendored on purpose. Anything above that would mean a fetch was incomplete.
           grep -qE "^1[0-9] suite\(s\): [0-9]+ pass, [0-9]+ pass-with-skips, [0-9]+ blocked, [0-9]+ inconclusive, 0 failed$" /tmp/suites.txt
+
+      - name: Publish the machine-readable result
+        uses: actions/upload-artifact@v4
+        with:
+          name: suite-results
+          path: /tmp/suites.json
+          retention-days: 30
 
       - name: Self-tests for the claim ledgers
         run: |

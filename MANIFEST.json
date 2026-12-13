@@ -10,8 +10,8 @@
   "files": [
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "7fc695e3404dfb96aaee28be38cdc672d47b213a87d2c7ff3cf5206ec6fbca72",
-      "bytes": 4673
+      "sha256": "0418801bdcdf108f6c7585e926ba460577eb88085466d1934763cfca84d127ac",
+      "bytes": 4895
     },
     {
       "path": ".tmp-r1/scitt/permit-scitt.cbor",
@@ -175,8 +175,8 @@
     },
     {
       "path": "tools/compat_selfcheck.py",
-      "sha256": "5146dc22812cd068161406d343e7c66180875ecd81397dcc9ea0e24c897b2754",
-      "bytes": 9546
+      "sha256": "d594be38703af1cac1afb956df5620ebc583ffb7d701696f9b1a4277c433e991",
+      "bytes": 10247
     },
     {
       "path": "tools/conformance_selfcheck.py",
