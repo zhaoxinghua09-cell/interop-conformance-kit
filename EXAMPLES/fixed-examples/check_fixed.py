@@ -74,7 +74,12 @@ def verify():
     rows = []
     for case in CASES:
         cdir = os.path.join(HERE, case)
-        spec = json.load(open(os.path.join(cdir, "case.json"), encoding="utf-8"))
+        spec = json.load(open(os.path.join(cdir, "case.json"), encoding="utf-8-sig"))
+        prov = spec.get("provenance") or {}
+        if not prov.get("reproduced_by_checker") or not prov.get("supplied_as_input"):
+            print("%-18s MISSING-PROVENANCE: case.json must say what was reproduced and what was supplied" % case)
+            bad += 1
+            continue
         payload = read_payload(case)
         digest = sha256_bytes(payload)
         digest_ok = digest == spec["payload_sha256"]
@@ -93,7 +98,7 @@ def verify():
 def record():
     for case in CASES:
         cdir = os.path.join(HERE, case)
-        spec = json.load(open(os.path.join(cdir, "case.json"), encoding="utf-8"))
+        spec = json.load(open(os.path.join(cdir, "case.json"), encoding="utf-8-sig"))
         payload = read_payload(case)
         digest = sha256_bytes(payload)
         verdict = judge(payload, spec["rule"])
