@@ -43,6 +43,12 @@ MUTATIONS = [
     ("checkpoint-threshold-ignored", "checkpoint.py",
      "need = threshold if threshold is not None else 1",
      "need = 1"),
+    ("external-run-limits-optional", "external_runs.py",
+     "if not (isinstance(d, list) and d and all(isinstance(x, str) and x.strip() for x in d)):",
+     "if False:"),
+    ("independent-without-evidence", "independence_ledger.py",
+     'if role == "independent" and not e.get("evidence"):',
+     "if False:"),
 ]
 
 
