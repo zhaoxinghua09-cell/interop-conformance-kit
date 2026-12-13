@@ -10,8 +10,8 @@
   "files": [
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "290e33c99936f26b9a8f0f827e56ee262b168a7d5f96556ba73b15c54e087482",
-      "bytes": 4074
+      "sha256": "7fc695e3404dfb96aaee28be38cdc672d47b213a87d2c7ff3cf5206ec6fbca72",
+      "bytes": 4673
     },
     {
       "path": ".tmp-r1/scitt/permit-scitt.cbor",

@@ -1,4 +1,4 @@
-﻿name: verify
+name: verify
 
 on:
   push:
@@ -49,6 +49,17 @@ jobs:
           # which is not vendored on purpose. Anything above that would mean a fetch was incomplete.
           grep -qE "^1[0-9] suite\(s\): [0-9]+ pass, [0-9]+ pass-with-skips, [0-9]+ blocked, [0-9]+ inconclusive, 0 failed$" /tmp/suites.txt
 
+      - name: Self-tests for the claim ledgers
+        run: |
+          # These tools decide whether a conformance/adoption claim may be stored at all
+          # (C4 contract, C7 independence, C8 blind/directed + limits). A tool that silently
+          # accepts an unsupported claim is worse than no tool, so each has its own negative
+          # controls and they run on every push.
+          python tools/third_party_harness.py --selftest
+          python tools/independence_ledger.py --selftest
+          python tools/external_runs.py --selftest
+          python tools/run_and_record.py --selftest
+
       - name: Reverse direction - their own package verifies our receipts
         run: |
           pip install --target .tmp-py scitt-cose
@@ -97,4 +108,3 @@ jobs:
             exit 1
           fi
           echo "gate correctly failed on an empty directory"
-
