@@ -279,6 +279,11 @@
       "bytes": 4430
     },
     {
+      "path": "tools/run_and_record.py",
+      "sha256": "6d7eed2a0f5bff642cab374e3d2e1200efc9fd2a20fb5258206f8bdf625ed354",
+      "bytes": 4469
+    },
+    {
       "path": "tools/scitt_lite.py",
       "sha256": "1dd652c83460304677e6da5ca0e78917ddd0b3037c993ff195818344d97174e1",
       "bytes": 14165
