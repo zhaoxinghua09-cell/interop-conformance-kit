@@ -10,8 +10,8 @@
   "files": [
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "0418801bdcdf108f6c7585e926ba460577eb88085466d1934763cfca84d127ac",
-      "bytes": 4895
+      "sha256": "f7012fa66ccd7ad2f58fd33db9ddcd1538e718dd6f4551fd8d9d3506adc8942f",
+      "bytes": 4937
     },
     {
       "path": ".tmp-r1/scitt/permit-scitt.cbor",
@@ -217,6 +217,11 @@
       "path": "tools/fg_tida_coverage.py",
       "sha256": "2a36f3295e777d69e4b5b345a4b09e6b6531a9407643e48ef290635ba7717843",
       "bytes": 10733
+    },
+    {
+      "path": "tools/forcing_ratchet.py",
+      "sha256": "a440140222bcf32be50b4a5e52b06d032922ae8b39584fcfbbe6b059a1eff96e",
+      "bytes": 3187
     },
     {
       "path": "tools/independence_ledger.py",

@@ -66,6 +66,7 @@ jobs:
           python tools/independence_ledger.py --selftest
           python tools/external_runs.py --selftest
           python tools/run_and_record.py --selftest
+          python tools/forcing_ratchet.py
 
       - name: Reverse direction - their own package verifies our receipts
         run: |
