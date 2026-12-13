@@ -204,6 +204,11 @@
       "bytes": 10733
     },
     {
+      "path": "tools/independence_ledger.py",
+      "sha256": "024dbede61361e679665da210b582dc20ecd152026d08f955e42f9e3d85a8603",
+      "bytes": 4413
+    },
+    {
       "path": "tools/interop_bidirectional.py",
       "sha256": "f2360f43c849851b7a8e7096db62f96fcd601e745db470c45e982983abc8265e",
       "bytes": 4632
