@@ -1,0 +1,25 @@
+{
+ "schema": "fixed-example/1",
+ "case": "C4-stale",
+ "payload_sha256": "b53c59ec944a3afc6e254ee80824935ce32dbbf2f765e6c62e3ab2471759053c",
+ "rule": {
+  "salt_supplied": true,
+  "salt_held": true,
+  "digest_match": true,
+  "report_age_h": 300,
+  "freshness_h": 168
+ },
+ "expected_verdict": "STALE",
+ "why": "the check would run and match, but the report is older than the reporter's freshness rule",
+ "resolution_order": [
+  "REFUSE",
+  "NOT EVALUABLE",
+  "STALE",
+  "ALLOW"
+ ],
+ "not_claimed": [
+  "that the judged values are correct in any wider sense",
+  "any endorsement by a third party",
+  "any statement about payloads outside this directory"
+ ]
+}

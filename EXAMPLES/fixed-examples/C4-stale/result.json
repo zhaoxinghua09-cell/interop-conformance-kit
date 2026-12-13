@@ -1,0 +1,8 @@
+{
+ "case": "C4-stale",
+ "payload_sha256": "b53c59ec944a3afc6e254ee80824935ce32dbbf2f765e6c62e3ab2471759053c",
+ "expected_verdict": "STALE",
+ "judged_verdict": "STALE",
+ "agrees": true,
+ "verdict_sha256": "4db5905dd22d20b0a1c836084dc5d4857cced3d64f8638ae66461343e395b8f4"
+}
