@@ -721,6 +721,16 @@ def selftest():
     print("  %s negative: a tampered inclusion path is rejected" % ("ok  " if bad_proof else "FAIL"))
     ok &= bad_proof
 
+    # A proof does not carry the tree size: the same path verifies for every size whose left
+    # subtree is the same (measured: sizes 10..16 accept a proof made at 9). Size is bound by the
+    # signed payload - verify_inclusion_receipt reads it from the statement, never from the caller.
+    # A smaller size must fail, because the path then has more elements than the tree has levels.
+    p4 = log.inclusion_proof(4)
+    smaller = verify_inclusion(stmts[4], 4, len(stmts) - 1, p4, log.root())
+    print("  %s negative: an inclusion proof does not verify under a smaller tree size"
+          % ("ok  " if not smaller else "FAIL"))
+    ok &= not smaller
+
     no_vds = cbor2.dumps(cbor2.CBORTag(TAG_SIGN1, [cbor2.dumps({L_ALG: -8}), unprot, payload, sig]))
     bad_vds = any("395" in e for e in verify_inclusion_receipt(no_vds, stmts[4], pub))
     print("  %s negative: vds missing from the protected header is rejected" % ("ok  " if bad_vds else "FAIL"))

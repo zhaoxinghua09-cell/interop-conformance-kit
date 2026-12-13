@@ -220,8 +220,8 @@
     },
     {
       "path": "tools/forcing_ratchet.py",
-      "sha256": "f214df4159fbe89550272ea427a6b7ffe2b5e76a8717291f136b08e7547fac28",
-      "bytes": 3464
+      "sha256": "1b64c1e6236e5fb9f4140dd2069f2923fdad2a7aaa08744910e97a828b77629f",
+      "bytes": 3593
     },
     {
       "path": "tools/independence_ledger.py",
@@ -270,8 +270,8 @@
     },
     {
       "path": "tools/merkle_receipt.py",
-      "sha256": "02e5c5242ea90b97952e5f814a4fb69bd0bb38c1d0de8c9358ee10750dbeac0d",
-      "bytes": 38267
+      "sha256": "a77778317c3d59c4aaa5438e0481edd8e47f2ea3215e0394a1acdac92b12221b",
+      "bytes": 38924
     },
     {
       "path": "tools/passport_to_permit.py",

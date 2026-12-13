@@ -40,6 +40,9 @@ MUTATIONS = [
     ("checkpoint-statement-prefix-drift", "checkpoint.py",
      'return b"xlgd-checkpoint-v1\\x00"',
      'return b"xlgd-checkpoint-v2\\x00"'),
+    ("checkpoint-threshold-ignored", "checkpoint.py",
+     "need = threshold if threshold is not None else 1",
+     "need = 1"),
 ]
 
 
