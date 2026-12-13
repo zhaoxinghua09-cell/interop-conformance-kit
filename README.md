@@ -2,6 +2,16 @@
 
 Quick start: `pip install -r requirements.txt`, then `python tools/compat_selfcheck.py`.
 
+Want to be the first outside run? Bring your own verifier and one command produces the record:
+
+```bash
+python tools/run_and_record.py --cmd "your-tool {vector}" --vectors cases.txt     --commit <40 hex> --rail independent --evidence blind --out run.json
+```
+
+`rail` is who ran it, `evidence` says whether you saw the expected result (`blind`/`directed`), and
+`doesNotEstablish` is required. The record is validated by `tools/external_runs.py` before it is
+written; an unsupported claim is refused rather than stored.
+
 Apache-2.0. Xinghua Zhao (Steven Zhao), working in a personal capacity; nothing here
 represents, or has been endorsed by, any organisation.
 
@@ -18,8 +28,8 @@ test vectors** (W3C/IETF) and against **published ITU documents** (coverage mapp
 ## What it is
 
 - One entry point: `python tools/compat_selfcheck.py`. It runs every suite and prints one summary
-  line. A suite whose data is absent reports `SKIPPED` with the reason; **it is never counted as a
-  pass**.
+  line. A suite whose data is absent reports `BLOCKED` with the reason; a suite whose input exists
+  but nothing in it can be judged reports `INCONCLUSIVE`. **Neither is ever counted as a pass.**
 - **What is shipped:** our own signed envelope (`.tmp-r1/scitt/permit-scitt.cbor`) and the text
   extracted from three ITU documents (`reports/evidence/itu/`). Nothing else. An earlier version of
   this README said "no data is vendored here", which was false; an independent review caught it.
