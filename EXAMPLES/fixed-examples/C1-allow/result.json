@@ -1,0 +1,8 @@
+{
+ "case": "C1-allow",
+ "payload_sha256": "b53c59ec944a3afc6e254ee80824935ce32dbbf2f765e6c62e3ab2471759053c",
+ "expected_verdict": "ALLOW",
+ "judged_verdict": "ALLOW",
+ "agrees": true,
+ "verdict_sha256": "25a2778c67ba986882a577479bff5aa3a854b34635d6647cdf11e08550169503"
+}
