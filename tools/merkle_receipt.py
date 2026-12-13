@@ -509,10 +509,28 @@ def _split(receipt: bytes):
 
 
 def verify_inclusion_receipt(receipt: bytes, leaf_data: bytes, pub: bytes,
-                             require_detached: bool = False) -> list:
+                             require_detached: bool = False,
+                             trusted_root: bytes = None,
+                             trusted_size: int = None) -> list:
+    """Verify one inclusion receipt.
+
+    A receipt is self-consistent on its own: the proof reaches some root and the signature covers
+    that root. That is NOT the same as "the entry is in the log this verifier trusts". RFC 9942
+    carries tree_size and leaf_index in the unprotected header, so neither is signed; a receipt
+    alone cannot pin either. Passing ``trusted_root`` / ``trusted_size`` from a signed checkpoint
+    turns "self-consistent" into "anchored": the root must equal the checkpoint root, and a proof
+    for a larger tree than the checkpoint is refused. Without them the caller has not established
+    position, and the docstring says so rather than letting the result read as a pass.
+    """
     parts, errs = _split(receipt)
     if errs:
         return errs
+    if trusted_root is not None and (not isinstance(trusted_root, (bytes, bytearray))
+                                     or len(trusted_root) != 32):
+        return ["trusted_root must be the 32-byte root of a signed checkpoint"]
+    if trusted_size is not None and (not isinstance(trusted_size, int)
+                                     or isinstance(trusted_size, bool) or trusted_size < 1):
+        return ["trusted_size must be a positive integer from a signed checkpoint"]
     errs.extend(_encoding_errors(receipt))
     protected, unprotected, payload, sig = parts
     hdr = cbor2.loads(protected)
@@ -565,6 +583,10 @@ def verify_inclusion_receipt(receipt: bytes, leaf_data: bytes, pub: bytes,
     last = None
     for cand in proofs:
         csize, cindex, cpath = cand
+        if trusted_size is not None and csize > trusted_size:
+            last = ("inclusion proof is for tree size %d, larger than the signed checkpoint size %d"
+                    % (csize, trusted_size))
+            continue
         if payload is None:
             effective = _root_from_proof(leaf_data, cindex, csize, cpath)
             if effective is None:
@@ -577,6 +599,9 @@ def verify_inclusion_receipt(receipt: bytes, leaf_data: bytes, pub: bytes,
                         "index=%d" % (csize, cindex))
                 continue
             effective = payload
+        if trusted_root is not None and effective != trusted_root:
+            last = "receipt root does not match the signed checkpoint root"
+            continue
         try:
             _verify_sig(_as_key(pub), sig,
                         cbor2.dumps(["Signature1", protected, b"", effective]))
@@ -731,6 +756,38 @@ def selftest():
     det_bad = bool(verify_inclusion_receipt(det, b"not-in-the-log", pub))
     print("  %s detached payload: wrong entry is rejected" % ("ok  " if det_bad else "FAIL"))
     ok &= det_bad
+
+    # Checkpoint anchoring: a receipt is self-consistent on its own, which is not the same as
+    # "the entry is in the tree this verifier trusts". RFC 9942 carries tree_size and leaf_index
+    # in the unprotected header, so neither is signed; only a signed checkpoint pins them.
+    cp_root, cp_size = log.root(), len(log.leaves)
+    anchored = verify_inclusion_receipt(rec, stmts[4], pub,
+                                        trusted_root=cp_root, trusted_size=cp_size)
+    print("  %s checkpoint: receipt verifies against the signed root and size"
+          % ("ok  " if not anchored else "FAIL"))
+    ok &= (not anchored)
+
+    wrong_cp = bool(verify_inclusion_receipt(rec, stmts[4], pub,
+                                             trusted_root=bytes(32), trusted_size=cp_size))
+    print("  %s negative: a root that is not the checkpoint root is rejected"
+          % ("ok  " if wrong_cp else "FAIL"))
+    ok &= wrong_cp
+
+    short_cp = bool(verify_inclusion_receipt(rec, stmts[4], pub,
+                                             trusted_root=cp_root, trusted_size=cp_size - 1))
+    print("  %s negative: a proof for size %d is refused against checkpoint size %d"
+          % ("ok  " if short_cp else "FAIL", cp_size, cp_size - 1))
+    ok &= short_cp
+
+    older = Log()
+    for s in stmts[:5]:
+        older.append(s)
+    stale_rec = make_inclusion_receipt(older, 4, raw)
+    stale = bool(verify_inclusion_receipt(stale_rec, stmts[4], pub,
+                                          trusted_root=cp_root, trusted_size=cp_size))
+    print("  %s negative: a receipt for an older tree is not current against a newer checkpoint"
+          % ("ok  " if stale else "FAIL"))
+    ok &= stale
 
     # attached payload that disagrees with the proof must be rejected
     env2 = cbor2.loads(rec)

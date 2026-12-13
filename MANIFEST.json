@@ -245,8 +245,8 @@
     },
     {
       "path": "tools/merkle_receipt.py",
-      "sha256": "45e5daf84d9d4468d1a42ccde13aa76ff5f6f65a0a8643ca711d3829eb851863",
-      "bytes": 34868
+      "sha256": "02e5c5242ea90b97952e5f814a4fb69bd0bb38c1d0de8c9358ee10750dbeac0d",
+      "bytes": 38267
     },
     {
       "path": "tools/passport_to_permit.py",
