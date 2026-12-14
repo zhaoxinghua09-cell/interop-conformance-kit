@@ -1,22 +1,117 @@
 {
  "schema": "xlgd-publish-kit/1",
- "built_at": "2026-12-12",
+ "built_at": "2026-12-14",
  "entry_point": "python tools/compat_selfcheck.py",
  "third_party_requirements": [
   "cbor2",
   "cryptography"
  ],
- "note": "sha256 of every file; no test vectors are vendored, they are fetched from their publishers",
+ "note": "sha256 of every shipped file except MANIFEST.json itself and MANIFEST.sha256; MANIFEST.sha256 is the root that also covers this file",
  "files": [
   {
    "path": ".github/workflows/verify.yml",
    "sha256": "73d9f9be5cfd604d6931a570a080fd3847e5cb460180237ced62e37893b04d60",
-   "bytes": 4937
+   "bytes": 5407
+  },
+  {
+   "path": ".gitignore",
+   "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+   "bytes": 19
   },
   {
    "path": ".tmp-r1/scitt/permit-scitt.cbor",
    "sha256": "29d856741669b9fbf899b350c9bf6b378b457113c9d59bdd740a41f7c99cba89",
    "bytes": 457
+  },
+  {
+   "path": "EXAMPLES/attenuation/child-broadened.json",
+   "sha256": "dd51e2f2b0ab5e0f6b1c7e7d9c46094264e024925e7421ea5c5fc739aed9230b",
+   "bytes": 247
+  },
+  {
+   "path": "EXAMPLES/attenuation/child.json",
+   "sha256": "94caf5ed54ff7d7e4d5ac2f6d3395321e57ea4280b5857802e6572065d815ac6",
+   "bytes": 234
+  },
+  {
+   "path": "EXAMPLES/attenuation/parent.json",
+   "sha256": "3e4eecee64a306a3aecb94b3eca7fa5f4f16cb1d67caf057c2e39f4c05448fc8",
+   "bytes": 276
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/C1-allow/case.json",
+   "sha256": "81250c6d1d89a082e671096667bd67db74c4f8e72baf1302cdf42dd0177e52d6",
+   "bytes": 1229
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/C1-allow/payload.json",
+   "sha256": "b53c59ec944a3afc6e254ee80824935ce32dbbf2f765e6c62e3ab2471759053c",
+   "bytes": 78
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/C1-allow/result.json",
+   "sha256": "a3a70ddffce08463f768c8f402d53162e80cc100873b9e8403368127e36dcfd9",
+   "bytes": 273
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/C2-refuse/case.json",
+   "sha256": "cd0b2e418361bd763942111040962abb1f7afea4bb52764256c9093a2612ef7d",
+   "bytes": 1216
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/C2-refuse/payload.json",
+   "sha256": "4a7758916476ca1545b0df5cc6ed263b88ea89fd4685d05f556e3ff809c6d277",
+   "bytes": 81
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/C2-refuse/result.json",
+   "sha256": "b1a433025c2fae1d90fd46d576e067cef68c0016bee85e414cead445cd060f73",
+   "bytes": 276
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/C3-not-evaluable/case.json",
+   "sha256": "7e7837c334dc62d829811a836118c50ae675b91b850c35beb1a9d96477ac607a",
+   "bytes": 1259
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/C3-not-evaluable/payload.json",
+   "sha256": "463ece61aaaf612578316df044b2777c98e7a6f682d8dbc973be9c6c41a68ee5",
+   "bytes": 50
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/C3-not-evaluable/result.json",
+   "sha256": "9ccc80db179705faaaf8ec6b49e9b1526abdf315d9da599a8c31a4c516671e6a",
+   "bytes": 297
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/C4-stale/case.json",
+   "sha256": "463dd4be2b0b5d0ae0544e4f762984e3aca04175f19ad2820ea15383fbc15197",
+   "bytes": 1231
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/C4-stale/payload.json",
+   "sha256": "b53c59ec944a3afc6e254ee80824935ce32dbbf2f765e6c62e3ab2471759053c",
+   "bytes": 78
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/C4-stale/result.json",
+   "sha256": "3d57da38b70a2aea4463143f61f5a77a4ff9c4fb6df859572bfce953aa2f1935",
+   "bytes": 273
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/README.md",
+   "sha256": "db01463c57123f6caa9d3588b5d19090c38da4f6a30d64cb672a0fddd97f6094",
+   "bytes": 5133
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/check_fixed.py",
+   "sha256": "f1e27e77849ae963277415be27aa7e1f64c2e00d7409179c6d3b3f635ccd4a8a",
+   "bytes": 4421
+  },
+  {
+   "path": "EXAMPLES/fixed-examples/gen_expected.py",
+   "sha256": "2b25e50c87fc55d0d03e65f296022dd465fe89295578370f141deffce2a563ab",
+   "bytes": 4556
   },
   {
    "path": "LICENSE",
@@ -25,8 +120,8 @@
   },
   {
    "path": "README.md",
-   "sha256": "317c7cbb3c05d936b6ef678e2e70b134965e48a85ef63e82efa9d9dae9ab8689",
-   "bytes": 6587
+   "sha256": "dc7741be6d32d64ab5b8b190a20d0d94faba7be57d9cc6efa71d24072649ef4e",
+   "bytes": 6643
   },
   {
    "path": "RUNS.md",
@@ -62,21 +157,6 @@
    "path": "action/no-empty-pass/index.js",
    "sha256": "8045f4d243fe21843f2099d49e9c9105243c652a71dc905eed7fc97b0fdc8d28",
    "bytes": 3382
-  },
-  {
-   "path": "examples/attenuation/child-broadened.json",
-   "sha256": "dd51e2f2b0ab5e0f6b1c7e7d9c46094264e024925e7421ea5c5fc739aed9230b",
-   "bytes": 247
-  },
-  {
-   "path": "examples/attenuation/child.json",
-   "sha256": "94caf5ed54ff7d7e4d5ac2f6d3395321e57ea4280b5857802e6572065d815ac6",
-   "bytes": 234
-  },
-  {
-   "path": "examples/attenuation/parent.json",
-   "sha256": "3e4eecee64a306a3aecb94b3eca7fa5f4f16cb1d67caf057c2e39f4c05448fc8",
-   "bytes": 276
   },
   {
    "path": "reports/GOVERNANCE-AND-DISPOSITIONS-20261213.md",

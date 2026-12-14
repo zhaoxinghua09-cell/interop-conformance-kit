@@ -96,7 +96,7 @@ many and why. Read the note. A suite reporting SKIPPED is the honest outcome, no
 |---|---|
 | `INTEROP-DOSSIER-20261212.md` | both directions, the 13 suites, what was ruled out, and the six classes of silent bug found on the way |
 | `ITU-DOSSIER-20261212.md` | three ITU documents, 68 adjudicated units, and the scope note that excludes the protocol layer we work on |
-| `MANIFEST.json` | sha256 of every shipped file except `MANIFEST.json` itself |
+| `MANIFEST.json` | sha256 of every shipped file except `MANIFEST.json` itself and the root `MANIFEST.sha256` (which covers this file) |
 | `MANIFEST.sha256` | sha256 of every shipped file except `MANIFEST.sha256` itself — which means it does cover `MANIFEST.json`. Verify with `sha256sum -c MANIFEST.sha256` |
 
 A file cannot contain its own hash, so exactly one file in this kit (`MANIFEST.sha256`) is
