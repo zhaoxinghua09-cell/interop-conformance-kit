@@ -24,17 +24,17 @@
    "bytes": 457
   },
   {
-   "path": "EXAMPLES/attenuation/child-broadened.json",
+   "path": "examples/attenuation/child-broadened.json",
    "sha256": "dd51e2f2b0ab5e0f6b1c7e7d9c46094264e024925e7421ea5c5fc739aed9230b",
    "bytes": 247
   },
   {
-   "path": "EXAMPLES/attenuation/child.json",
+   "path": "examples/attenuation/child.json",
    "sha256": "94caf5ed54ff7d7e4d5ac2f6d3395321e57ea4280b5857802e6572065d815ac6",
    "bytes": 234
   },
   {
-   "path": "EXAMPLES/attenuation/parent.json",
+   "path": "examples/attenuation/parent.json",
    "sha256": "3e4eecee64a306a3aecb94b3eca7fa5f4f16cb1d67caf057c2e39f4c05448fc8",
    "bytes": 276
   },
