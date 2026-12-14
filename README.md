@@ -103,6 +103,14 @@ A file cannot contain its own hash, so exactly one file in this kit (`MANIFEST.s
 uncovered by construction. That file is the root: it is what a signature or a release note
 would name. Everything else is covered by it.
 
+One packaging quirk worth knowing before you extract: the kit ships two directories whose names
+differ only in case - `examples/` (lower case: the attenuation and other worked examples) and
+`EXAMPLES/` (upper case: the fixed four-case demo). On Linux these are two separate directories.
+On Windows and macOS, where the filesystem is case-insensitive, they merge into one, and a
+case-sensitive glob over one of the two names will see only part of the tree. The manifest does
+not depend on the distinction: the three attenuation paths were corrected to `examples/` on
+2026-12-14, which is also why `sha256sum -c` now passes on Linux.
+
 ## References (all verified reachable on 2026-12-12)
 
 Each URL below returned HTTP 200 from the machine that built this kit. Links are given as
